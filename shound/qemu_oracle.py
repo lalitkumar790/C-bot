@@ -106,7 +106,7 @@ def run_qemu_oracle(elf_bytes: bytes, text_bytes: bytes, base_pc: int = 0x100000
         elf_path.write_bytes(elf_bytes)
         os.chmod(elf_path, 0o755)
         proc = subprocess.run(
-            ["qemu-riscv32", "-d", "cpu,nochain", "-singlestep", str(elf_path)],
+            ["qemu-riscv32", "-d", "cpu,nochain", "-one-insn-per-tb", str(elf_path)],
             capture_output=True, text=True, timeout=10, check=False,
         )
 
