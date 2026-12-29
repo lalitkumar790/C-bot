@@ -217,6 +217,85 @@ class HeuristicBrain(VerificationBrain):
         return AgentAction(strategy=strategy, rationale=rationale, asm=asm, prompt=prompt)
 
 
+class TernarySLMBrain(VerificationBrain):
+    """Runs YOUR OWN BitNet b1.58 ternary SLM (`SLMinferenceEngine`) locally in C11/AVX2!
+
+    Zero PyTorch, zero cloud APIs, zero malloc during inference (~1 ms/decision).
+    """
+
+    TAG_TO_STRATEGY = {
+        "STRAT=SMOKE_ALU": "smoke_alu",
+        "STRAT=SLTU_CMP": "signed_vs_unsigned_cmp",
+        "STRAT=LOAD_USE": "load_use_hazard",
+        "STRAT=BRANCH_FLUSH": "branch_flush_shadow",
+        "STRAT=SHIFTS": "shifts_and_logic",
+        "STRAT=STORE_LOAD": "store_load_roundtrip",
+        "STRAT=X0_CHECK": "x0_immutability",
+        "STRAT=JAL_CTRL": "jal_jalr_control",
+        "STRAT=RAND_MIX": "random_mix",
+    }
+
+    def __init__(self, cli_bin: str, model_path: str, seed: int = 42) -> None:
+        self.cli_bin = cli_bin
+        self.model_path = model_path
+        self._builder = HeuristicBrain(seed=seed)
+
+    def _build_state_prompt(self, coverage: Set[str]) -> str:
+        tried = self._builder._tried
+        if "op:add" not in coverage and "smoke_alu" not in tried:
+            return "start campaign smoke alu test on rv32i"
+        if ("edge:sltu_sign_diff" not in coverage or "edge:sltiu_sign_diff" not in coverage) and "signed_vs_unsigned_cmp" not in tried:
+            return "missing sltu sign edge case on rv32i"
+        if "hazard:load_use" not in coverage and "load_use_hazard" not in tried:
+            return "missing load use hazard on rv32i"
+        if "branch:bne:taken" not in coverage and "branch:beq:taken" not in coverage and "branch_flush_shadow" not in tried:
+            return "missing branch taken flush on rv32i"
+        if "op:srai" not in coverage and "shifts_and_logic" not in tried:
+            return "missing srai arithmetic shift on rv32i"
+        if "op:sw" not in coverage and "store_load_roundtrip" not in tried:
+            return "missing sw lw roundtrip on rv32i"
+        if "x0_immutability" not in tried:
+            return "check x0 immutability zero on rv32i"
+        if "op:jal" not in coverage and "jal_jalr_control" not in tried:
+            return "missing jal link jump on rv32i"
+        return "all core points covered fuzz"
+
+    def decide(
+        self,
+        step: int,
+        coverage: Set[str],
+        found_signatures: Set[str],
+        history: List[Dict[str, Any]],
+    ) -> AgentAction:
+        import subprocess
+        prompt = self._build_state_prompt(coverage)
+        proc = subprocess.run(
+            [self.cli_bin, self.model_path, prompt],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+        raw_out = (proc.stdout or "").strip()
+        # Parse `Action : STRAT=...` or direct token output
+        pred_tag = "STRAT=RAND_MIX"
+        for line in raw_out.splitlines():
+            if "STRAT=" in line:
+                for tok in line.split():
+                    if tok.startswith("STRAT="):
+                        pred_tag = tok.strip()
+                        break
+        strategy = self.TAG_TO_STRATEGY.get(pred_tag, "random_mix")
+        self._builder._tried.add(strategy)
+        rationale, asm = self._builder._build_asm(strategy)
+        return AgentAction(
+            strategy=strategy,
+            rationale=f"[BitNet b1.58 -> {pred_tag}] {rationale}",
+            asm=asm,
+            prompt=prompt,
+        )
+
+
 class RemoteSLMBrain(VerificationBrain):
     """Connects directly to an OpenAI-compatible local SLM inference server."""
 

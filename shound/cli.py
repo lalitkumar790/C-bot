@@ -5,7 +5,7 @@ from pathlib import Path
 
 from shound.agent import VerificationAgent
 from shound.arena import RedBlueArena
-from shound.brain import HeuristicBrain, RemoteSLMBrain
+from shound.brain import HeuristicBrain, RemoteSLMBrain, TernarySLMBrain
 from shound.runners import IcarusRunner, PicoRV32Runner
 
 
@@ -26,6 +26,11 @@ def main() -> None:
         help="Run Red vs. Blue autonomous arena (Red breaks RTL, Blue patches & verifies live)",
     )
     parser.add_argument(
+        "--ternary-slm",
+        action="store_true",
+        help="Use the local C11/AVX2 BitNet b1.58 SLM (`SLMinferenceEngine`) as the planner brain",
+    )
+    parser.add_argument(
         "--bugs",
         nargs="*",
         default=["BUG_SLTU_SIGNED", "BUG_LOAD_USE", "BUG_BRANCH_FLUSH"],
@@ -44,7 +49,15 @@ def main() -> None:
 
     root = Path(__file__).resolve().parent.parent
     defines = [] if args.clean else list(args.bugs)
-    brain = RemoteSLMBrain(args.slm_url, model=args.slm_model) if args.slm_url else HeuristicBrain()
+    if args.ternary_slm:
+        brain = TernarySLMBrain(
+            cli_bin=str(root / "slm_engine" / "build" / "nano_ternary_cli"),
+            model_path=str(root / "slm_engine" / "models" / "hound_planner_base3.tlm"),
+        )
+    elif args.slm_url:
+        brain = RemoteSLMBrain(args.slm_url, model=args.slm_model)
+    else:
+        brain = HeuristicBrain()
 
     if args.target == "picorv32":
         if args.duel:

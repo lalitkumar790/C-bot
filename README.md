@@ -20,6 +20,7 @@ Minimal, live autonomous microprocessor verification agent (Decepticon-style loo
   - `RemoteSLMBrain`: connects to any OpenAI-compatible local SLM server (`/v1/chat/completions`)
 - **`shound/agent.py`** — Autonomous loop that generates tests, executes DUT vs Golden, minimizes bugs, emits SystemVerilog Assertion (SVA) hints, and saves verifiable-reward training records to `reports/slm_dataset.jsonl`
 - **`shound/blue.py` & `shound/arena.py`** — **Red vs. Blue Duel Arena**: Red tries to break the chip and minimizes exploits; Blue diagnoses each breach, patches a working copy of `rv32i_cpu.v`, writes SVA + regression guards, hot-swaps the patched RTL into the live simulator, and verifies fixes against all previous regressions
+- **`slm_engine/`** — Vendored minimal C11/AVX2 core of **`lalitkumar790/SLMinferenceEngine`** (`nano-ternary-lm`), training & running a **BitNet b1.58 base-3 ternary SLM** (`models/hound_planner_base3.tlm`, zero PyTorch, zero `malloc`, ~1 ms/decision)
 
 ## Run Live
 
@@ -33,10 +34,13 @@ python3 -m shound --steps 10
 # 3. Run Red vs. Blue autonomous duel (Red breaks, Blue patches & verifies live!)
 python3 -m shound --duel --steps 12
 
-# 4. Run live differential verification against the real YosysHQ/picorv32 core (RVFI)
-python3 -m shound --target picorv32 --steps 15 --reports-dir reports/picorv32
+# 4. Run Red vs. Blue powered by YOUR OWN BitNet b1.58 ternary SLM!
+python3 -m shound --duel --ternary-slm --steps 12
 
-# 5. Plug in your own local SLM inference engine
+# 5. Run live differential verification against the real YosysHQ/picorv32 core (RVFI)
+python3 -m shound --target picorv32 --ternary-slm --steps 15 --reports-dir reports/picorv32
+
+# 6. Or connect any external OpenAI-compatible local SLM server
 python3 -m shound --duel --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
 ```
 

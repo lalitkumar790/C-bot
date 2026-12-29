@@ -3,3 +3,4 @@ __pycache__/
 *.vvp
 *.vcd
 .DS_Store
+slm_engine/build/

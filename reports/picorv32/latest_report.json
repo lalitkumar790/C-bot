@@ -1,7 +1,7 @@
 {
   "runner": "picorv32-iverilog",
-  "steps": 15,
-  "total_coverage_points": 25,
+  "steps": 12,
+  "total_coverage_points": 24,
   "coverage_points": [
     "branch:beq:taken",
     "edge:sltiu_sign_diff",
@@ -16,7 +16,6 @@
     "op:lw",
     "op:or",
     "op:ori",
-    "op:sll",
     "op:slli",
     "op:slt",
     "op:sltiu",
