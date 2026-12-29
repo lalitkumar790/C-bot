@@ -126,16 +126,22 @@ def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path, bridge
 
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
+    stop_event = threading.Event()
     stats = {"rounds": 0, "breaches": 0, "holds": 0, "locations": set()}
 
-    red_ser = serial.Serial(red_port, baud, timeout=1)
-    blue_ser = serial.Serial(blue_port, baud, timeout=1)
+    red_ser = serial.Serial(red_port, baud, timeout=0.5)
+    blue_ser = serial.Serial(blue_port, baud, timeout=0.5)
 
     def reader(label: str, src, dst) -> None:
         with out_jsonl.open("a", encoding="utf-8") as f:
-            while True:
-                line = src.readline().decode("utf-8", errors="replace").strip()
-                if not line:
+            while not stop_event.is_set():
+                try:
+                    line = src.readline().decode("utf-8", errors="replace").strip()
+                except Exception:
+                    if stop_event.is_set():
+                        break
+                    continue
+                if not line or stop_event.is_set():
                     continue
                 with lock:
                     print(f"[{label}] {line}")
@@ -176,6 +182,9 @@ def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path, bridge
         while True:
             time.sleep(0.5)
     except KeyboardInterrupt:
+        stop_event.set()
+        t_red.join(timeout=1.5)
+        t_blue.join(timeout=1.5)
         print("\n=== LIVE DUEL PROGRESS SUMMARY ===")
         print(f"Rounds completed : {stats['rounds']}")
         print(f"Bugs found/fixed : {stats['breaches']}")
@@ -186,6 +195,7 @@ def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path, bridge
                 print(f"  - {loc}")
         print(f"Saved training   -> {out_jsonl}")
     finally:
+        stop_event.set()
         red_ser.close()
         blue_ser.close()
 
