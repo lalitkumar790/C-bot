@@ -1,0 +1,137 @@
+{
+  "results": [
+    {
+      "name": "b3_d64_l2_e20",
+      "file": "b3_d64_l2_e20.tlm",
+      "size_kb": 32.19,
+      "sram_kb": 22.3,
+      "ms_per_cmd": 0.395,
+      "tok_s": 34548,
+      "train": {
+        "ok": 4032,
+        "total": 4032,
+        "pct": 100.0,
+        "ms": 0.405,
+        "tok_s": 33436,
+        "sram_kb": 22.3
+      },
+      "val_gen": {
+        "ok": 533,
+        "total": 576,
+        "pct": 92.5,
+        "ms": 0.395,
+        "tok_s": 34548,
+        "sram_kb": 22.3
+      },
+      "val_oov": {
+        "ok": 169,
+        "total": 257,
+        "pct": 65.8,
+        "ms": 0.324,
+        "tok_s": 35838,
+        "sram_kb": 22.3
+      },
+      "composite_score": 81.23
+    },
+    {
+      "name": "b3_d64_l2_e30",
+      "file": "b3_d64_l2_e30.tlm",
+      "size_kb": 37.07,
+      "sram_kb": 22.9,
+      "ms_per_cmd": 0.556,
+      "tok_s": 24517,
+      "train": {
+        "ok": 3869,
+        "total": 4032,
+        "pct": 96.0,
+        "ms": 0.521,
+        "tok_s": 25980,
+        "sram_kb": 22.9
+      },
+      "val_gen": {
+        "ok": 389,
+        "total": 576,
+        "pct": 67.5,
+        "ms": 0.556,
+        "tok_s": 24517,
+        "sram_kb": 22.9
+      },
+      "val_oov": {
+        "ok": 136,
+        "total": 257,
+        "pct": 52.9,
+        "ms": 0.484,
+        "tok_s": 24013,
+        "sram_kb": 22.9
+      },
+      "composite_score": 63.78
+    },
+    {
+      "name": "b3_d96_l2_e25",
+      "file": "b3_d96_l2_e25.tlm",
+      "size_kb": 65.66,
+      "sram_kb": 25.1,
+      "ms_per_cmd": 1.063,
+      "tok_s": 12831,
+      "train": {
+        "ok": 4018,
+        "total": 4032,
+        "pct": 99.7,
+        "ms": 1.04,
+        "tok_s": 13018,
+        "sram_kb": 25.1
+      },
+      "val_gen": {
+        "ok": 536,
+        "total": 576,
+        "pct": 93.1,
+        "ms": 1.063,
+        "tok_s": 12831,
+        "sram_kb": 25.1
+      },
+      "val_oov": {
+        "ok": 188,
+        "total": 257,
+        "pct": 73.2,
+        "ms": 1.06,
+        "tok_s": 10961,
+        "sram_kb": 25.1
+      },
+      "composite_score": 84.81
+    },
+    {
+      "name": "fp32_d64_l2",
+      "file": "fp32_d64_l2.tlm",
+      "size_kb": 290.38,
+      "sram_kb": 22.3,
+      "ms_per_cmd": 0.419,
+      "tok_s": 32544,
+      "train": {
+        "ok": 3973,
+        "total": 4032,
+        "pct": 98.5,
+        "ms": 0.411,
+        "tok_s": 32955,
+        "sram_kb": 22.3
+      },
+      "val_gen": {
+        "ok": 470,
+        "total": 576,
+        "pct": 81.6,
+        "ms": 0.419,
+        "tok_s": 32544,
+        "sram_kb": 22.3
+      },
+      "val_oov": {
+        "ok": 173,
+        "total": 257,
+        "pct": 67.3,
+        "ms": 0.433,
+        "tok_s": 26883,
+        "sram_kb": 22.3
+      },
+      "composite_score": 76.85
+    }
+  ],
+  "winner": "b3_d96_l2_e25"
+}

@@ -1,203 +1,576 @@
-agent start campaign smoke alu test core	STRAT=SMOKE_ALU
-agent probe dmem offset read write please	STRAT=STORE_LOAD
-plan probe jump target redirect	STRAT=JAL_CTRL
-agent run initial alu smoke please	STRAT=SMOKE_ALU
-need beq wrong path shadow test please	STRAT=BRANCH_FLUSH
-next need write zero register test core	STRAT=X0_CHECK
-next uncovered op srai signed shift on rv32i	STRAT=SHIFTS
-next test memory offset roundtrip on rv32i	STRAT=STORE_LOAD
-plan check lw forwarding bypass on rv32i	STRAT=LOAD_USE
-next missing jal link jump core	STRAT=JAL_CTRL
-agent missing load use hazard	STRAT=LOAD_USE
-plan need lw consumer stall test core	STRAT=LOAD_USE
-agent run random constrained mix now	STRAT=RAND_MIX
-agent test addi lui into x0 core	STRAT=X0_CHECK
-plan uncovered edge sltu sign diff on rv32i	STRAT=SLTU_CMP
-agent probe negative shift right please	STRAT=SHIFTS
-plan check x0 immutability zero now	STRAT=X0_CHECK
-plan missing srai arithmetic shift now	STRAT=SHIFTS
-plan probe negative shift right now	STRAT=SHIFTS
-plan probe x0 hardwired zero core	STRAT=X0_CHECK
-plan verify x0 always reads zero	STRAT=X0_CHECK
-agent check jal link register flush core	STRAT=JAL_CTRL
-start campaign smoke alu test please	STRAT=SMOKE_ALU
-plan check arithmetic vs logical shift on rv32i	STRAT=SHIFTS
-next check arithmetic vs logical shift	STRAT=SHIFTS
-please check basic arithmetic first	STRAT=SMOKE_ALU
-missing sltu sign edge case	STRAT=SLTU_CMP
-plan need memory store load test please	STRAT=STORE_LOAD
-agent probe negative sltu boundary please	STRAT=SLTU_CMP
-agent all core points covered fuzz	STRAT=RAND_MIX
-agent fuzz random instruction sequence please	STRAT=RAND_MIX
-check lw forwarding bypass please	STRAT=LOAD_USE
-agent missing jal link jump	STRAT=JAL_CTRL
-missing load use hazard core	STRAT=LOAD_USE
-plan need memory store load test core	STRAT=STORE_LOAD
-agent uncovered op sw memory on rv32i	STRAT=STORE_LOAD
-next verify x0 always reads zero core	STRAT=X0_CHECK
-need srai srli slli logic test now	STRAT=SHIFTS
-test sltu negative operand please	STRAT=SLTU_CMP
-need lw consumer stall test please	STRAT=LOAD_USE
-please check safe store load nop	STRAT=STORE_LOAD
-plan missing sltu sign edge case please	STRAT=SLTU_CMP
-plan test taken branch redirect	STRAT=BRANCH_FLUSH
-please verify x0 always reads zero on rv32i	STRAT=X0_CHECK
-agent check signed vs unsigned compare on rv32i	STRAT=SLTU_CMP
-agent probe x0 hardwired zero on rv32i	STRAT=X0_CHECK
-please missing branch taken flush now	STRAT=BRANCH_FLUSH
-agent explore random alu and memory	STRAT=RAND_MIX
-test sltu negative operand now	STRAT=SLTU_CMP
-please test addi lui into x0 please	STRAT=X0_CHECK
-test unconditional jump shadow now	STRAT=JAL_CTRL
-agent test unconditional jump shadow core	STRAT=JAL_CTRL
-agent need srai srli slli logic test now	STRAT=SHIFTS
-next need add sub alu smoke	STRAT=SMOKE_ALU
-agent missing load use hazard now	STRAT=LOAD_USE
-please test shift and bitwise ops now	STRAT=SHIFTS
-plan uncovered branch beq taken core	STRAT=BRANCH_FLUSH
-next all core points covered fuzz	STRAT=RAND_MIX
-agent uncovered add sub xor dataflow now	STRAT=SMOKE_ALU
-plan uncovered edge sltu sign diff please	STRAT=SLTU_CMP
-please probe branch flush pipeline please	STRAT=BRANCH_FLUSH
-please check lw forwarding bypass please	STRAT=LOAD_USE
-plan missing sltu sign edge case	STRAT=SLTU_CMP
-agent probe jump target redirect core	STRAT=JAL_CTRL
-next test unconditional jump shadow core	STRAT=JAL_CTRL
-plan check x0 immutability zero core	STRAT=X0_CHECK
-need add sub alu smoke	STRAT=SMOKE_ALU
-next need unsigned comparison sltu sltiu on rv32i	STRAT=SLTU_CMP
-missing op add check basic math on rv32i	STRAT=SMOKE_ALU
-mix random ops for regression now	STRAT=RAND_MIX
-plan test sltu negative operand core	STRAT=SLTU_CMP
-agent uncovered op sw memory please	STRAT=STORE_LOAD
-plan uncovered hazard load use on rv32i	STRAT=LOAD_USE
-plan need unsigned comparison sltu sltiu please	STRAT=SLTU_CMP
-please missing sw lw roundtrip on rv32i	STRAT=STORE_LOAD
-agent coverage full launch random fuzz core	STRAT=RAND_MIX
-plan uncovered branch beq taken	STRAT=BRANCH_FLUSH
-please run initial alu smoke now	STRAT=SMOKE_ALU
-please coverage full launch random fuzz on rv32i	STRAT=RAND_MIX
-agent coverage full launch random fuzz please	STRAT=RAND_MIX
-plan probe distance one load hazard core	STRAT=LOAD_USE
-need write zero register test please	STRAT=X0_CHECK
-please uncovered branch beq taken	STRAT=BRANCH_FLUSH
-please missing jal link jump	STRAT=JAL_CTRL
-plan test memory offset roundtrip please	STRAT=STORE_LOAD
-probe negative sltu boundary now	STRAT=SLTU_CMP
-next need write zero register test please	STRAT=X0_CHECK
-plan need srai srli slli logic test on rv32i	STRAT=SHIFTS
-agent test taken branch redirect core	STRAT=BRANCH_FLUSH
-agent start campaign smoke alu test on rv32i	STRAT=SMOKE_ALU
-agent uncovered op jal please	STRAT=JAL_CTRL
-next test memory offset roundtrip core	STRAT=STORE_LOAD
-agent test addi lui into x0 on rv32i	STRAT=X0_CHECK
-plan verify x0 always reads zero please	STRAT=X0_CHECK
-please probe x0 hardwired zero	STRAT=X0_CHECK
-agent uncovered x0 write discard core	STRAT=X0_CHECK
-please uncovered branch beq taken please	STRAT=BRANCH_FLUSH
-please check lw forwarding bypass core	STRAT=LOAD_USE
-next test shift and bitwise ops please	STRAT=SHIFTS
-test addi lui into x0 please	STRAT=X0_CHECK
-plan missing jal link jump	STRAT=JAL_CTRL
-next need write zero register test on rv32i	STRAT=X0_CHECK
-plan all core points covered fuzz on rv32i	STRAT=RAND_MIX
-please missing load use hazard now	STRAT=LOAD_USE
-agent start campaign smoke alu test please	STRAT=SMOKE_ALU
-agent need add sub alu smoke on rv32i	STRAT=SMOKE_ALU
-check shadow instruction after branch	STRAT=BRANCH_FLUSH
-missing srai arithmetic shift please	STRAT=SHIFTS
-next check lw forwarding bypass core	STRAT=LOAD_USE
-next test memory offset roundtrip now	STRAT=STORE_LOAD
-next explore random alu and memory please	STRAT=RAND_MIX
-please uncovered x0 write discard	STRAT=X0_CHECK
-verify x0 always reads zero please	STRAT=X0_CHECK
-plan probe jump target redirect please	STRAT=JAL_CTRL
-please need srai srli slli logic test	STRAT=SHIFTS
-plan probe dmem offset read write on rv32i	STRAT=STORE_LOAD
-plan uncovered op jal now	STRAT=JAL_CTRL
-next probe branch flush pipeline core	STRAT=BRANCH_FLUSH
-agent probe jump target redirect please	STRAT=JAL_CTRL
-next probe x0 hardwired zero now	STRAT=X0_CHECK
-next need write zero register test	STRAT=X0_CHECK
-plan uncovered edge sltu sign diff core	STRAT=SLTU_CMP
-agent missing branch taken flush on rv32i	STRAT=BRANCH_FLUSH
-next uncovered x0 write discard please	STRAT=X0_CHECK
-agent test sltu negative operand now	STRAT=SLTU_CMP
-next probe x0 hardwired zero please	STRAT=X0_CHECK
-test memory offset roundtrip core	STRAT=STORE_LOAD
-agent mix random ops for regression core	STRAT=RAND_MIX
-plan missing jal link jump now	STRAT=JAL_CTRL
-check basic arithmetic first	STRAT=SMOKE_ALU
-next check signed vs unsigned compare core	STRAT=SLTU_CMP
-please missing branch taken flush core	STRAT=BRANCH_FLUSH
-test unconditional jump shadow on rv32i	STRAT=JAL_CTRL
-start campaign smoke alu test now	STRAT=SMOKE_ALU
-next missing jal link jump	STRAT=JAL_CTRL
-missing jal link jump	STRAT=JAL_CTRL
-please uncovered x0 write discard now	STRAT=X0_CHECK
-please check jal link register flush	STRAT=JAL_CTRL
-next check safe store load nop	STRAT=STORE_LOAD
-uncovered branch beq taken core	STRAT=BRANCH_FLUSH
-plan missing jal link jump core	STRAT=JAL_CTRL
-agent probe dmem offset read write	STRAT=STORE_LOAD
-next mix random ops for regression now	STRAT=RAND_MIX
-run random constrained mix core	STRAT=RAND_MIX
-next verify x0 always reads zero please	STRAT=X0_CHECK
-plan check safe store load nop now	STRAT=STORE_LOAD
-next uncovered edge sltu sign diff on rv32i	STRAT=SLTU_CMP
-plan test addi lui into x0	STRAT=X0_CHECK
-next uncovered op jal	STRAT=JAL_CTRL
-plan test unconditional jump shadow core	STRAT=JAL_CTRL
-agent probe dmem offset read write now	STRAT=STORE_LOAD
-next need unsigned comparison sltu sltiu	STRAT=SLTU_CMP
-next check safe store load nop core	STRAT=STORE_LOAD
-agent need write zero register test core	STRAT=X0_CHECK
-agent test shift and bitwise ops core	STRAT=SHIFTS
-please missing sw lw roundtrip	STRAT=STORE_LOAD
-start campaign smoke alu test	STRAT=SMOKE_ALU
-please need srai srli slli logic test please	STRAT=SHIFTS
-please test unconditional jump shadow please	STRAT=JAL_CTRL
-next test sltu negative operand on rv32i	STRAT=SLTU_CMP
-next need write zero register test now	STRAT=X0_CHECK
-next test taken branch redirect core	STRAT=BRANCH_FLUSH
-plan test taken branch redirect on rv32i	STRAT=BRANCH_FLUSH
-probe jump target redirect now	STRAT=JAL_CTRL
-agent uncovered op jal now	STRAT=JAL_CTRL
-please need unsigned comparison sltu sltiu on rv32i	STRAT=SLTU_CMP
-plan uncovered op srai signed shift please	STRAT=SHIFTS
-please missing sltu sign edge case now	STRAT=SLTU_CMP
-please fuzz random instruction sequence now	STRAT=RAND_MIX
-missing jal link jump now	STRAT=JAL_CTRL
-plan missing sw lw roundtrip	STRAT=STORE_LOAD
-please test shift and bitwise ops	STRAT=SHIFTS
-next check arithmetic vs logical shift please	STRAT=SHIFTS
-agent probe branch flush pipeline	STRAT=BRANCH_FLUSH
-next probe dmem offset read write on rv32i	STRAT=STORE_LOAD
-please test stale register after lw	STRAT=LOAD_USE
-agent need srai srli slli logic test on rv32i	STRAT=SHIFTS
-test addi lui into x0 core	STRAT=X0_CHECK
-plan need add sub alu smoke on rv32i	STRAT=SMOKE_ALU
-plan check x0 immutability zero	STRAT=X0_CHECK
-probe negative sltu boundary	STRAT=SLTU_CMP
-next test taken branch redirect on rv32i	STRAT=BRANCH_FLUSH
-uncovered edge sltu sign diff now	STRAT=SLTU_CMP
-agent missing sltu sign edge case	STRAT=SLTU_CMP
-please explore random alu and memory please	STRAT=RAND_MIX
-please need add sub alu smoke	STRAT=SMOKE_ALU
-agent need beq wrong path shadow test now	STRAT=BRANCH_FLUSH
-check x0 immutability zero on rv32i	STRAT=X0_CHECK
-all core points covered fuzz now	STRAT=RAND_MIX
-please test addi lui into x0	STRAT=X0_CHECK
-plan probe jump target redirect now	STRAT=JAL_CTRL
-plan check jal link register flush please	STRAT=JAL_CTRL
-next check safe store load nop now	STRAT=STORE_LOAD
-next uncovered op jal core	STRAT=JAL_CTRL
-plan explore random alu and memory please	STRAT=RAND_MIX
-please run random constrained mix	STRAT=RAND_MIX
-please missing branch taken flush please	STRAT=BRANCH_FLUSH
-next probe negative sltu boundary	STRAT=SLTU_CMP
-mix random ops for regression	STRAT=RAND_MIX
-plan verify x0 always reads zero on rv32i	STRAT=X0_CHECK
-verify x0 always reads zero core	STRAT=X0_CHECK
-probe negative shift right core	STRAT=SHIFTS
-agent uncovered edge sltu sign diff on rv32i	STRAT=SLTU_CMP
+scheduler sltiu sign extension edge probe picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler missing simple arithmetic coverage check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot immediate consumer after lw missing today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent safe load store sequence test check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot probe ifex valid flush on redirect picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle launch constrained fuzz step target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler blast random instruction combos target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent check sw lw across offsets check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent sltu bug risk negative operand picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent sltu bug risk negative operand check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle blast random instruction combos picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle immediate consumer after lw missing today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent wrong path commit risk on bne picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot verify lui x0 leaves zero check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler switch to random mix fuzzing check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent verify jalr masks bit zero today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler sltu bug risk negative operand target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot compare logical and arithmetic right shift today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle switch to random mix fuzzing picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent missing simple arithmetic coverage check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot verify dmem read after write picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler compare logical and arithmetic right shift check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler check sw lw across offsets today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot unsigned compare corner case missing picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler probe ifex valid flush on redirect target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle srai sign fill corner missing target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent verify lui x0 leaves zero check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent verify dmem read after write today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler verify dmem read after write check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent memory offset roundtrip coverage gap today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent probe stale reg on lw hazard today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot run starter add sub check today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot full cov continue random stress picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot check shift amount 5 bit wrap check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle safe load store sequence test target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle stress load to use bypass check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle launch constrained fuzz step picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle verify dmem read after write picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent immediate consumer after lw missing today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler srai sign fill corner missing target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot switch to random mix fuzzing target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot blast random instruction combos target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler full cov continue random stress today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot switch to random mix fuzzing today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle test forwarding stall after memory load check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle run starter add sub check target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler blast random instruction combos picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot memory offset roundtrip coverage gap check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot probe unconditional jump redirect flush check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler memory offset roundtrip coverage gap picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot safe load store sequence test target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot check sw lw across offsets today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle wrong path commit risk on bne target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot verify sltu handles negative bit pattern picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler kick off basic math test picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent probe rd equal zero write enable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler run starter add sub check check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent verify jalr masks bit zero target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler probe rd equal zero write enable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot probe stale reg on lw hazard target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler sltiu sign extension edge probe target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot verify dmem read after write check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler check shift amount 5 bit wrap check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot blast random instruction combos today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent stress taken branch squash picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent probe sra negative operand masking picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot full cov continue random stress today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle probe sra negative operand masking target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot probe ifex valid flush on redirect check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent probe ifex valid flush on redirect today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle check zero register stays immutable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot stress load to use bypass target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent probe rd equal zero write enable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent immediate consumer after lw missing target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle stress taken branch squash check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler check sw lw across offsets target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent probe sra negative operand masking target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot launch constrained fuzz step picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent srai sign fill corner missing check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent sltiu sign extension edge probe today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler launch constrained fuzz step target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent probe sra negative operand masking today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler probe ifex valid flush on redirect today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler verify sltu handles negative bit pattern target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent verify dmem read after write check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle memory offset roundtrip coverage gap target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle srai sign fill corner missing today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent missing simple arithmetic coverage picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent test forwarding stall after memory load target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle check zero register stays immutable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot test jal offset calculation check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot check zero register stays immutable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent run starter add sub check today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler missing simple arithmetic coverage today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle kick off basic math test today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot probe sra negative operand masking picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent check sw lw across offsets picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle safe load store sequence test picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot verify jalr masks bit zero check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot missing simple arithmetic coverage target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle verify jalr masks bit zero check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot probe sra negative operand masking check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle check shift amount 5 bit wrap picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent stress taken branch squash check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler test forwarding stall after memory load picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent stress taken branch squash target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler wrong path commit risk on bne today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler test forwarding stall after memory load today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot sltu bug risk negative operand today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent wrong path commit risk on bne check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler verify lui x0 leaves zero target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent verify sltu handles negative bit pattern check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot compare logical and arithmetic right shift target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent srai sign fill corner missing today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler probe stale reg on lw hazard picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot check shadow insn after taken branch today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent verify lui x0 leaves zero picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle blast random instruction combos check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot probe unconditional jump redirect flush today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle switch to random mix fuzzing check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle check jump link register value today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent test jal offset calculation picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent regfile x0 write guard missing target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent sltiu sign extension edge probe check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler check zero register stays immutable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle test jal offset calculation target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler probe ifex valid flush on redirect check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot check jump link register value target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler immediate consumer after lw missing check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent kick off basic math test picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent probe ifex valid flush on redirect check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot probe rd equal zero write enable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler full cov continue random stress picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler probe stale reg on lw hazard target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler launch constrained fuzz step today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent test forwarding stall after memory load check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot verify sltu handles negative bit pattern target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot test jal offset calculation picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent full cov continue random stress check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot kick off basic math test picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle test jal offset calculation picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler sltiu sign extension edge probe today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent unsigned compare corner case missing check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot check shift amount 5 bit wrap picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle compare logical and arithmetic right shift picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent memory offset roundtrip coverage gap target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler unsigned compare corner case missing target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler verify integer alu baseline today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle regfile x0 write guard missing picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent missing simple arithmetic coverage target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot regfile x0 write guard missing today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent verify jalr masks bit zero picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot missing simple arithmetic coverage picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent probe unconditional jump redirect flush check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler test forwarding stall after memory load check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler safe load store sequence test picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler test jal offset calculation today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler probe stale reg on lw hazard check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler unsigned compare corner case missing picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot stress load to use bypass check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler regfile x0 write guard missing today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler stress load to use bypass picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot verify jalr masks bit zero today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle safe load store sequence test check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle probe unconditional jump redirect flush target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle verify lui x0 leaves zero picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle probe unconditional jump redirect flush check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot kick off basic math test check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent compare logical and arithmetic right shift today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent switch to random mix fuzzing target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler run starter add sub check target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler srai sign fill corner missing picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle memory offset roundtrip coverage gap check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler missing simple arithmetic coverage picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle regfile x0 write guard missing target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler memory offset roundtrip coverage gap target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler test forwarding stall after memory load target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle check shift amount 5 bit wrap target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle test forwarding stall after memory load today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler stress taken branch squash target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle verify jalr masks bit zero target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot stress taken branch squash picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle unsigned compare corner case missing check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle sltiu sign extension edge probe target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot verify dmem read after write target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot verify integer alu baseline check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent srai sign fill corner missing target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent check jump link register value today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot test forwarding stall after memory load check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot check jump link register value today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle test jal offset calculation today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot run starter add sub check picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle compare logical and arithmetic right shift check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent probe unconditional jump redirect flush today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle check jump link register value target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent blast random instruction combos today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler stress taken branch squash picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent probe stale reg on lw hazard picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler verify jalr masks bit zero today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot test forwarding stall after memory load target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle kick off basic math test picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle run starter add sub check today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle regfile x0 write guard missing check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot immediate consumer after lw missing check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler probe rd equal zero write enable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent test forwarding stall after memory load picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent full cov continue random stress picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle probe ifex valid flush on redirect target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler memory offset roundtrip coverage gap today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler verify lui x0 leaves zero check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle probe sra negative operand masking check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler srai sign fill corner missing check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot switch to random mix fuzzing check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent probe unconditional jump redirect flush picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler launch constrained fuzz step check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler probe ifex valid flush on redirect picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle check shift amount 5 bit wrap today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle probe ifex valid flush on redirect check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot sltiu sign extension edge probe today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent verify integer alu baseline check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler verify dmem read after write target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle verify sltu handles negative bit pattern picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot sltu bug risk negative operand picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle probe sra negative operand masking picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle launch constrained fuzz step check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot launch constrained fuzz step check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent run starter add sub check picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle check zero register stays immutable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent kick off basic math test target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle verify jalr masks bit zero today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot probe ifex valid flush on redirect target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle sltiu sign extension edge probe check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler compare logical and arithmetic right shift today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle verify sltu handles negative bit pattern target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler probe stale reg on lw hazard today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle stress load to use bypass picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent sltiu sign extension edge probe target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot switch to random mix fuzzing picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler regfile x0 write guard missing picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler kick off basic math test target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot check shadow insn after taken branch target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler test jal offset calculation picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot immediate consumer after lw missing picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot sltiu sign extension edge probe picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent probe ifex valid flush on redirect picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler unsigned compare corner case missing check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot verify integer alu baseline today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle probe unconditional jump redirect flush today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shadow insn after taken branch picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot verify sltu handles negative bit pattern today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot kick off basic math test target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle missing simple arithmetic coverage today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler immediate consumer after lw missing picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle wrong path commit risk on bne check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle sltiu sign extension edge probe picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot probe unconditional jump redirect flush target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle sltu bug risk negative operand picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot launch constrained fuzz step target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler probe unconditional jump redirect flush picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle immediate consumer after lw missing picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler check zero register stays immutable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot verify integer alu baseline picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent check sw lw across offsets today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler safe load store sequence test target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler check shadow insn after taken branch picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot sltu bug risk negative operand check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot probe stale reg on lw hazard check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot full cov continue random stress check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot check jump link register value picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shadow insn after taken branch check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler full cov continue random stress check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot check zero register stays immutable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler stress load to use bypass target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent switch to random mix fuzzing picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler compare logical and arithmetic right shift picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler stress load to use bypass check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle run starter add sub check check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler probe unconditional jump redirect flush check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler check shadow insn after taken branch today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent check zero register stays immutable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle compare logical and arithmetic right shift today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle verify integer alu baseline check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent verify integer alu baseline target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler kick off basic math test check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent test forwarding stall after memory load today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot sltiu sign extension edge probe check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent missing simple arithmetic coverage today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler full cov continue random stress target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent probe stale reg on lw hazard target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler sltu bug risk negative operand picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle verify lui x0 leaves zero today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent launch constrained fuzz step today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent immediate consumer after lw missing picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent sltu bug risk negative operand target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot check shadow insn after taken branch check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler probe sra negative operand masking picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot srai sign fill corner missing today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle probe rd equal zero write enable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent probe rd equal zero write enable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent launch constrained fuzz step check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent full cov continue random stress target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler verify lui x0 leaves zero picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle run starter add sub check picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle full cov continue random stress target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot launch constrained fuzz step today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent verify lui x0 leaves zero today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle probe rd equal zero write enable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle sltiu sign extension edge probe today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle safe load store sequence test today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent memory offset roundtrip coverage gap check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler check sw lw across offsets check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle unsigned compare corner case missing today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot check zero register stays immutable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler safe load store sequence test check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot probe rd equal zero write enable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent verify dmem read after write target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot memory offset roundtrip coverage gap target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler launch constrained fuzz step picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle regfile x0 write guard missing today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot verify integer alu baseline target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot check zero register stays immutable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler verify jalr masks bit zero target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shadow insn after taken branch target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle verify sltu handles negative bit pattern today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot memory offset roundtrip coverage gap picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle stress load to use bypass today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle wrong path commit risk on bne picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle srai sign fill corner missing picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle compare logical and arithmetic right shift target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler verify dmem read after write today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent sltiu sign extension edge probe picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent stress load to use bypass picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent check shadow insn after taken branch today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler switch to random mix fuzzing picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot verify lui x0 leaves zero picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle blast random instruction combos target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle verify lui x0 leaves zero target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent stress taken branch squash today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent compare logical and arithmetic right shift picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent check jump link register value picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent test jal offset calculation target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle probe rd equal zero write enable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent full cov continue random stress today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot blast random instruction combos picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle probe stale reg on lw hazard check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle immediate consumer after lw missing check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler check jump link register value today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot verify sltu handles negative bit pattern check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler unsigned compare corner case missing today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot kick off basic math test today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot safe load store sequence test check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler check shift amount 5 bit wrap picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent check jump link register value target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shift amount 5 bit wrap today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot sltiu sign extension edge probe target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot stress load to use bypass today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot stress taken branch squash check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle verify sltu handles negative bit pattern check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler regfile x0 write guard missing check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle missing simple arithmetic coverage picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot srai sign fill corner missing picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler blast random instruction combos check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle probe stale reg on lw hazard today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot regfile x0 write guard missing picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler missing simple arithmetic coverage target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle kick off basic math test target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler stress taken branch squash today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot stress taken branch squash today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle unsigned compare corner case missing target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot probe rd equal zero write enable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle probe stale reg on lw hazard target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle verify lui x0 leaves zero check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent probe rd equal zero write enable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot memory offset roundtrip coverage gap today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle verify integer alu baseline today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot wrong path commit risk on bne picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle launch constrained fuzz step today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler verify sltu handles negative bit pattern check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler verify dmem read after write picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent regfile x0 write guard missing check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle stress taken branch squash today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler immediate consumer after lw missing target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler srai sign fill corner missing today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler probe sra negative operand masking target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot safe load store sequence test picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent memory offset roundtrip coverage gap picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler verify sltu handles negative bit pattern picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler wrong path commit risk on bne check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle check shadow insn after taken branch picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent wrong path commit risk on bne today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent run starter add sub check target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler check shadow insn after taken branch check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent probe ifex valid flush on redirect target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent safe load store sequence test picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot check shift amount 5 bit wrap target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot stress taken branch squash target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler probe sra negative operand masking today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle probe ifex valid flush on redirect today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot verify dmem read after write today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler run starter add sub check today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot probe ifex valid flush on redirect today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent stress load to use bypass check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle unsigned compare corner case missing picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler verify sltu handles negative bit pattern today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler verify jalr masks bit zero check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle full cov continue random stress today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot compare logical and arithmetic right shift check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot srai sign fill corner missing target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent check zero register stays immutable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot test jal offset calculation today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler check zero register stays immutable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent immediate consumer after lw missing check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent wrong path commit risk on bne target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent stress load to use bypass target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle check jump link register value check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot compare logical and arithmetic right shift picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler run starter add sub check picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle memory offset roundtrip coverage gap picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent srai sign fill corner missing picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle test forwarding stall after memory load target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle stress taken branch squash target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler check jump link register value picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent verify sltu handles negative bit pattern target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot test forwarding stall after memory load picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle probe unconditional jump redirect flush picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot check shift amount 5 bit wrap today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle verify dmem read after write check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent probe stale reg on lw hazard check	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler probe sra negative operand masking check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent verify sltu handles negative bit pattern today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle wrong path commit risk on bne today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent verify sltu handles negative bit pattern picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler wrong path commit risk on bne picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler safe load store sequence test today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot immediate consumer after lw missing target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle check shadow insn after taken branch check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle test forwarding stall after memory load picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot probe stale reg on lw hazard today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle check sw lw across offsets picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot regfile x0 write guard missing target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot unsigned compare corner case missing check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler sltu bug risk negative operand check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot wrong path commit risk on bne target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle probe rd equal zero write enable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle check sw lw across offsets check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot run starter add sub check target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler check shadow insn after taken branch target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler check shift amount 5 bit wrap today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot run starter add sub check check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle check shift amount 5 bit wrap check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle check sw lw across offsets target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent verify jalr masks bit zero check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent blast random instruction combos target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler check zero register stays immutable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle sltu bug risk negative operand target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler switch to random mix fuzzing target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle verify integer alu baseline target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot missing simple arithmetic coverage check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent check sw lw across offsets target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle missing simple arithmetic coverage target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot regfile x0 write guard missing check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot verify lui x0 leaves zero today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent kick off basic math test check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle probe ifex valid flush on redirect picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler blast random instruction combos today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler immediate consumer after lw missing today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent verify integer alu baseline picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler verify integer alu baseline picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler probe rd equal zero write enable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot full cov continue random stress target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot probe unconditional jump redirect flush picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+cycle kick off basic math test check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+bot stress load to use bypass picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent verify lui x0 leaves zero target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot probe sra negative operand masking target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent unsigned compare corner case missing target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot unsigned compare corner case missing today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+bot check sw lw across offsets check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler verify integer alu baseline target	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle verify dmem read after write target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot wrong path commit risk on bne check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler test jal offset calculation target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent verify dmem read after write picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot missing simple arithmetic coverage today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler test jal offset calculation check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot probe sra negative operand masking today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+bot test forwarding stall after memory load today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle switch to random mix fuzzing target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler switch to random mix fuzzing today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot probe stale reg on lw hazard picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+scheduler check jump link register value target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent compare logical and arithmetic right shift check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle stress load to use bypass target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot test jal offset calculation target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot unsigned compare corner case missing target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent unsigned compare corner case missing today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle verify jalr masks bit zero picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot verify lui x0 leaves zero target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle check zero register stays immutable check	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler probe unconditional jump redirect flush today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent unsigned compare corner case missing picorv32	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle full cov continue random stress picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle missing simple arithmetic coverage check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent test jal offset calculation today	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler verify integer alu baseline check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent test jal offset calculation check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check zero register stays immutable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot verify jalr masks bit zero picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent launch constrained fuzz step target	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler verify jalr masks bit zero picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent sltu bug risk negative operand today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler wrong path commit risk on bne target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle sltu bug risk negative operand check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent regfile x0 write guard missing today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle probe sra negative operand masking today	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle full cov continue random stress check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+scheduler regfile x0 write guard missing target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent stress load to use bypass today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent blast random instruction combos check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot check sw lw across offsets target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent launch constrained fuzz step picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle verify dmem read after write today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler memory offset roundtrip coverage gap check	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle check jump link register value picorv32	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler kick off basic math test today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle check sw lw across offsets today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent safe load store sequence test today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent check zero register stays immutable today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot safe load store sequence test today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle test jal offset calculation check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot probe rd equal zero write enable target	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+scheduler check jump link register value check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot check jump link register value check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shift amount 5 bit wrap target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent kick off basic math test today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+urgent check shift amount 5 bit wrap picorv32	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle sltu bug risk negative operand today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler check sw lw across offsets picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+scheduler compare logical and arithmetic right shift target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent run starter add sub check check	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler sltiu sign extension edge probe check	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+cycle memory offset roundtrip coverage gap today	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+urgent safe load store sequence test target	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+bot check shadow insn after taken branch picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler sltu bug risk negative operand today	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+urgent blast random instruction combos picorv32	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle switch to random mix fuzzing today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+urgent switch to random mix fuzzing today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot srai sign fill corner missing check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent switch to random mix fuzzing check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle verify integer alu baseline picorv32	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+cycle check shadow insn after taken branch target	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+urgent compare logical and arithmetic right shift target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+scheduler probe unconditional jump redirect flush target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+scheduler probe rd equal zero write enable picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+urgent check jump link register value check	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+bot wrong path commit risk on bne today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler verify lui x0 leaves zero today	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+bot sltu bug risk negative operand target	STRAT=SLTU_CMP TARGET=UNSIGNED_CMP MODE=BOUNDARY RISK=HIGH
+scheduler check shift amount 5 bit wrap target	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent probe sra negative operand masking check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent regfile x0 write guard missing picorv32	STRAT=X0_CHECK TARGET=REGFILE MODE=BOUNDARY RISK=HIGH
+cycle stress taken branch squash picorv32	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+cycle immediate consumer after lw missing target	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+bot check sw lw across offsets picorv32	STRAT=STORE_LOAD TARGET=DMEM_PORT MODE=DIRECTED RISK=MED
+cycle probe stale reg on lw hazard picorv32	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+urgent probe unconditional jump redirect flush target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED
+urgent check shift amount 5 bit wrap check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+cycle srai sign fill corner missing check	STRAT=SHIFTS TARGET=SHIFTER MODE=BOUNDARY RISK=MED
+urgent verify integer alu baseline today	STRAT=SMOKE_ALU TARGET=ALU_PIPE MODE=DIRECTED RISK=LOW
+scheduler stress taken branch squash check	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+scheduler stress load to use bypass today	STRAT=LOAD_USE TARGET=BYPASS_MUX MODE=STRESS RISK=HIGH
+cycle blast random instruction combos today	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+bot blast random instruction combos check	STRAT=RAND_MIX TARGET=FULL_CORE MODE=FUZZ RISK=LOW
+cycle check shadow insn after taken branch today	STRAT=BRANCH_FLUSH TARGET=IFEX_PIPE MODE=STRESS RISK=HIGH
+bot verify jalr masks bit zero target	STRAT=JAL_CTRL TARGET=PC_REDIRECT MODE=BOUNDARY RISK=MED

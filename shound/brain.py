@@ -277,20 +277,24 @@ class TernarySLMBrain(VerificationBrain):
             check=False,
         )
         raw_out = (proc.stdout or "").strip()
-        # Parse `Action : STRAT=...` or direct token output
-        pred_tag = "STRAT=RAND_MIX"
+        fields: Dict[str, str] = {}
         for line in raw_out.splitlines():
             if "STRAT=" in line:
                 for tok in line.split():
-                    if tok.startswith("STRAT="):
-                        pred_tag = tok.strip()
-                        break
+                    if "=" in tok:
+                        k, v = tok.split("=", 1)
+                        if k in ("STRAT", "TARGET", "MODE", "RISK"):
+                            fields[k] = v.strip()
+        pred_tag = f"STRAT={fields.get('STRAT', 'RAND_MIX')}"
+        target_blk = fields.get("TARGET", "FULL_CORE")
+        mode = fields.get("MODE", "FUZZ")
+        risk = fields.get("RISK", "LOW")
         strategy = self.TAG_TO_STRATEGY.get(pred_tag, "random_mix")
         self._builder._tried.add(strategy)
         rationale, asm = self._builder._build_asm(strategy)
         return AgentAction(
             strategy=strategy,
-            rationale=f"[BitNet b1.58 -> {pred_tag}] {rationale}",
+            rationale=f"[BitNet b1.58 {pred_tag} TARGET={target_blk} MODE={mode} RISK={risk}] {rationale}",
             asm=asm,
             prompt=prompt,
         )
