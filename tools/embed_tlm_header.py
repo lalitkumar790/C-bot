@@ -24,11 +24,10 @@ def main() -> None:
         "#include <stddef.h>",
         "",
         f"static const size_t SHOUND_MODEL_LEN = {len(data)}u;",
-        "static const uint8_t SHOUND_MODEL_DATA[] =",
         "#if defined(ESP8266) || defined(ESP32)",
-        "    __attribute__((aligned(4)))",
+        "__attribute__((aligned(4)))",
         "#endif",
-        "{",
+        "static const uint8_t SHOUND_MODEL_DATA[] = {",
     ]
     for i in range(0, len(data), 16):
         chunk = ", ".join(f"0x{b:02x}" for b in data[i : i + 16])

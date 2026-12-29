@@ -66,6 +66,7 @@ static const char* STRAT_PROMPTS[NUM_STRATS] = {
     "missing jal link jump on rv32i",
 };
 
+#if defined(ROLE_BLUE)
 static const char* STRAT_LOCATIONS[NUM_STRATS] = {
     "rv32i_cpu.v ALU ADD/SUB/XOR datapath",
     "rv32i_cpu.v SLTU/SLTIU comparator (signed instead of unsigned)",
@@ -76,6 +77,7 @@ static const char* STRAT_LOCATIONS[NUM_STRATS] = {
     "rv32i_cpu.v regfile x0 hardwired-zero write guard",
     "rv32i_cpu.v JAL/JALR link address & PC redirect",
 };
+#endif
 
 static const uint8_t BUG_MASK_ALL = 0x0F; // bit0=SLTU, bit1=LOAD_USE, bit2=BRANCH_FLUSH, bit3=SRA
 
@@ -109,11 +111,13 @@ static int find_strat_idx(const String& name) {
     return 0;
 }
 
+#if defined(ROLE_BLUE)
 static int popcount8(uint8_t x) {
     int c = 0;
     while (x) { c += (x & 1); x >>= 1; }
     return c;
 }
+#endif
 
 // =====================================================================
 // ROLE: RED ("The Breaker")
