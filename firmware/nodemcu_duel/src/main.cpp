@@ -24,11 +24,14 @@
   HardwareSerial LinkSerial(2);
   #define LINK_RX 16
   #define LINK_TX 17
+  #define LINK_BAUD 9600   // Matched to ESP8266 SoftwareSerial for mixed ESP32 <-> NodeMCU wiring
 #elif defined(ESP8266)
   #include <SoftwareSerial.h>
   SoftwareSerial LinkSerial(14, 12); // RX=D5 (GPIO14), TX=D6 (GPIO12)
+  #define LINK_BAUD 9600
 #else
   #define LinkSerial Serial
+  #define LINK_BAUD 115200
 #endif
 
 #if defined(USE_EMBEDDED_TLM) && defined(ROLE_RED)
@@ -61,6 +64,17 @@ static const char* STRAT_PROMPTS[NUM_STRATS] = {
     "missing sw lw roundtrip on rv32i",
     "check x0 immutability zero on rv32i",
     "missing jal link jump on rv32i",
+};
+
+static const char* STRAT_LOCATIONS[NUM_STRATS] = {
+    "rv32i_cpu.v ALU ADD/SUB/XOR datapath",
+    "rv32i_cpu.v SLTU/SLTIU comparator (signed instead of unsigned)",
+    "rv32i_cpu.v rs1/rs2 load-to-use forwarding bypass mux",
+    "rv32i_cpu.v IF/EX pipeline flush when ex_branch_taken=1",
+    "rv32i_cpu.v SRA/SRAI ternary unsigned shift coercion",
+    "rv32i_cpu.v DMEM word-aligned SW/LW port",
+    "rv32i_cpu.v regfile x0 hardwired-zero write guard",
+    "rv32i_cpu.v JAL/JALR link address & PC redirect",
 };
 
 static const uint8_t BUG_MASK_ALL = 0x0F; // bit0=SLTU, bit1=LOAD_USE, bit2=BRANCH_FLUSH, bit3=SRA
@@ -151,19 +165,28 @@ static void send_attack() {
     last_strat = pick_red_strategy();
     String pkt = String("{\"role\":\"RED\",\"round\":") + red_round +
                  ",\"strat\":\"" + STRAT_NAMES[last_strat] + "\"" +
+                 ",\"prompt\":\"" + STRAT_PROMPTS[last_strat] + "\"" +
                  ",\"q\":" + String(red_q[last_strat], 2) + "}";
     LinkSerial.println(pkt);
     Serial.print("[RED TX] ");
     Serial.println(pkt);
+    Serial.print("[RED] Round ");
+    Serial.print(red_round);
+    Serial.print(" | PROMPT: \"");
+    Serial.print(STRAT_PROMPTS[last_strat]);
+    Serial.print("\" | TRYING: ");
+    Serial.println(STRAT_NAMES[last_strat]);
     waiting_reply = true;
     last_tx_ms = millis();
 }
 
 static void handle_blue_reply(const String& line) {
     String verdict;
+    String location;
     float reward_red = 0.1f;
     float bugs_open = 0.0f;
     if (!json_get_str(line, "verdict", verdict)) return;
+    json_get_str(line, "loc", location);
     json_get_float(line, "reward_red", reward_red);
     json_get_float(line, "bugs_open", bugs_open);
 
@@ -174,6 +197,10 @@ static void handle_blue_reply(const String& line) {
 
     Serial.print("[RED RX] verdict=");
     Serial.print(verdict);
+    if (location.length() > 0) {
+        Serial.print(" | WHERE: ");
+        Serial.print(location);
+    }
     Serial.print(" | reward_red=");
     Serial.print(reward_red, 2);
     Serial.print(" | updated_Q[");
@@ -200,9 +227,9 @@ static void handle_blue_reply(const String& line) {
 void setup() {
     Serial.begin(115200);
 #if defined(ESP32)
-    LinkSerial.begin(115200, SERIAL_8N1, LINK_RX, LINK_TX);
+    LinkSerial.begin(LINK_BAUD, SERIAL_8N1, LINK_RX, LINK_TX);
 #elif defined(ESP8266)
-    LinkSerial.begin(9600);
+    LinkSerial.begin(LINK_BAUD);
 #endif
     randomSeed(micros());
     for (int i = 0; i < NUM_STRATS; i++) red_q[i] = 1.0f;
@@ -215,22 +242,25 @@ void setup() {
         Serial.println("[RED] Embedded SLM load failed; falling back to online bandit planner.");
     }
 #endif
-    Serial.println("[RED] NodeMCU Breaker ready. Waiting to duel BLUE...");
+    Serial.println("[RED] ESP32 Breaker ready (LINK_BAUD=9600). Waiting to duel BLUE...");
     delay(1500);
 }
 
 void loop() {
+    String line;
     if (LinkSerial.available()) {
-        String line = LinkSerial.readStringUntil('\n');
-        line.trim();
-        if (line.startsWith("{") && line.indexOf("\"role\":\"BLUE\"") >= 0) {
-            handle_blue_reply(line);
-            delay(800);
-        }
+        line = LinkSerial.readStringUntil('\n');
+    } else if (Serial.available()) {
+        line = Serial.readStringUntil('\n');
+    }
+    line.trim();
+    if (line.startsWith("{") && line.indexOf("\"role\":\"BLUE\"") >= 0) {
+        handle_blue_reply(line);
+        delay(800);
     }
     if (!waiting_reply) {
         send_attack();
-    } else if (millis() - last_tx_ms > 4000) {
+    } else if (millis() - last_tx_ms > 5000) {
         Serial.println("[RED] Reply timeout; retrying link...");
         waiting_reply = false;
     }
@@ -307,6 +337,7 @@ static void handle_red_attack(const String& line) {
     String reply = String("{\"role\":\"BLUE\",\"round\":") + (uint32_t)round_f +
                    ",\"strat\":\"" + strat + "\"" +
                    ",\"verdict\":\"" + verdict + "\"" +
+                   ",\"loc\":\"" + STRAT_LOCATIONS[idx] + "\"" +
                    ",\"bugs_open\":" + open_cnt +
                    ",\"reg_pass\":" + reg_cnt +
                    ",\"reward_red\":" + String(reward_red, 2) +
@@ -314,6 +345,14 @@ static void handle_red_attack(const String& line) {
     LinkSerial.println(reply);
     Serial.print("[BLUE RX] ");
     Serial.println(line);
+    Serial.print("[BLUE] Verdict=");
+    Serial.print(verdict);
+    Serial.print(" | WHERE: ");
+    Serial.print(STRAT_LOCATIONS[idx]);
+    Serial.print(" | Open=");
+    Serial.print(open_cnt);
+    Serial.print(" Reg=");
+    Serial.println(reg_cnt);
     Serial.print("[BLUE TX] ");
     Serial.println(reply);
 
@@ -321,6 +360,8 @@ static void handle_red_attack(const String& line) {
     Serial.print(strat);
     Serial.print("\",\"verdict\":\"");
     Serial.print(verdict);
+    Serial.print("\",\"loc\":\"");
+    Serial.print(STRAT_LOCATIONS[idx]);
     Serial.print("\",\"reward\":");
     Serial.print(reward_blue, 2);
     Serial.print(",\"bugs_open\":");
@@ -339,22 +380,25 @@ static void handle_red_attack(const String& line) {
 void setup() {
     Serial.begin(115200);
 #if defined(ESP32)
-    LinkSerial.begin(115200, SERIAL_8N1, LINK_RX, LINK_TX);
+    LinkSerial.begin(LINK_BAUD, SERIAL_8N1, LINK_RX, LINK_TX);
 #elif defined(ESP8266)
-    LinkSerial.begin(9600);
+    LinkSerial.begin(LINK_BAUD);
 #endif
     randomSeed(micros() ^ 0xA5A5);
     for (int i = 0; i < NUM_STRATS; i++) blue_q[i] = 1.0f;
-    Serial.println("[BLUE] NodeMCU Protector ready with 4 live RV32I fault sites. Listening for RED...");
+    Serial.println("[BLUE] NodeMCU Protector ready (LINK_BAUD=9600) with 4 live RV32I fault sites. Listening for RED...");
 }
 
 void loop() {
+    String line;
     if (LinkSerial.available()) {
-        String line = LinkSerial.readStringUntil('\n');
-        line.trim();
-        if (line.startsWith("{") && line.indexOf("\"role\":\"RED\"") >= 0) {
-            handle_red_attack(line);
-        }
+        line = LinkSerial.readStringUntil('\n');
+    } else if (Serial.available()) {
+        line = Serial.readStringUntil('\n');
+    }
+    line.trim();
+    if (line.startsWith("{") && line.indexOf("\"role\":\"RED\"") >= 0) {
+        handle_red_attack(line);
     }
 }
 

@@ -33,16 +33,20 @@ Both boards learn online from **each other's rewards** and stream `TRAIN_JSONL:`
 ```bash
 cd firmware/nodemcu_duel
 
-# For ESP32 (NodeMCU-32S)
+# Recommended mixed combo: ESP32 (RED, runs BitNet b1.58 SLM) + NodeMCU ESP8266 (BLUE)
+pio run -e esp32_red    -t upload --upload-port /dev/ttyUSB0
+pio run -e esp8266_blue -t upload --upload-port /dev/ttyUSB1
+
+# Or two ESP32s:
 pio run -e esp32_red  -t upload --upload-port /dev/ttyUSB0
 pio run -e esp32_blue -t upload --upload-port /dev/ttyUSB1
 
-# Or for ESP8266 (NodeMCU v2/v3)
+# Or two ESP8266s:
 pio run -e esp8266_red  -t upload --upload-port /dev/ttyUSB0
 pio run -e esp8266_blue -t upload --upload-port /dev/ttyUSB1
 ```
 
-*(On Windows, replace `/dev/ttyUSB0` and `/dev/ttyUSB1` with `COM3` and `COM4`, etc.)*
+*(On Windows, replace `/dev/ttyUSB0` and `/dev/ttyUSB1` with `COM3` and `COM4`, etc. Both ESP32 and ESP8266 share `LINK_BAUD=9600` so mixed wiring works directly!)*
 
 ---
 
@@ -50,14 +54,15 @@ pio run -e esp8266_blue -t upload --upload-port /dev/ttyUSB1
 
 ```bash
 pip install pyserial
-python3 tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1
+
+# Option A — Zero jumper wires (both plugged into laptop via USB, laptop relays packets):
+python3 ../../tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1 --bridge
+
+# Option B — With 3 UART crossover wires (ESP32 GPIO17<->D5, GPIO16<->D6, GND<->GND):
+python3 ../../tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1
 ```
 
-Both boards will continuously duel, print every attack/patch/Q-score update, and save `reports/nodemcu_duel_dataset.jsonl` for retraining your next `.tlm` model:
-
-```bash
-python3 tools/embed_tlm_header.py slm_engine/models/hound_planner_base3.tlm firmware/nodemcu_duel/include/model_data.h
-```
+Press `Ctrl+C` anytime to see the live progress summary (rounds, bugs found/fixed, exact bug locations) and saved `reports/nodemcu_duel_dataset.jsonl`.
 
 ## 4. Test Without Hardware First
 

@@ -118,7 +118,7 @@ def run_sim(rounds: int, out_jsonl: Path) -> None:
     print(f"Training log   : {out_jsonl}")
 
 
-def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path) -> None:
+def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path, bridge: bool = False) -> None:
     try:
         import serial  # type: ignore
     except ImportError:
@@ -126,37 +126,77 @@ def run_serial(red_port: str, blue_port: str, baud: int, out_jsonl: Path) -> Non
 
     out_jsonl.parent.mkdir(parents=True, exist_ok=True)
     lock = threading.Lock()
+    stats = {"rounds": 0, "breaches": 0, "holds": 0, "locations": set()}
 
-    def reader(label: str, port: str) -> None:
-        with serial.Serial(port, baud, timeout=1) as ser, out_jsonl.open("a", encoding="utf-8") as f:
+    red_ser = serial.Serial(red_port, baud, timeout=1)
+    blue_ser = serial.Serial(blue_port, baud, timeout=1)
+
+    def reader(label: str, src, dst) -> None:
+        with out_jsonl.open("a", encoding="utf-8") as f:
             while True:
-                line = ser.readline().decode("utf-8", errors="replace").strip()
+                line = src.readline().decode("utf-8", errors="replace").strip()
                 if not line:
                     continue
                 with lock:
                     print(f"[{label}] {line}")
+                    # Optional zero-wire USB bridge: relay RED TX -> BLUE RX and BLUE TX -> RED RX
+                    if bridge:
+                        if label == "RED" and line.startswith("[RED TX] "):
+                            payload = line[len("[RED TX] "):].strip() + "\n"
+                            dst.write(payload.encode("utf-8"))
+                            dst.flush()
+                        elif label == "BLUE" and line.startswith("[BLUE TX] "):
+                            payload = line[len("[BLUE TX] "):].strip() + "\n"
+                            dst.write(payload.encode("utf-8"))
+                            dst.flush()
                     if line.startswith("TRAIN_JSONL:"):
-                        f.write(line[len("TRAIN_JSONL:"):] + "\n")
+                        raw = line[len("TRAIN_JSONL:"):]
+                        f.write(raw + "\n")
                         f.flush()
+                        try:
+                            rec = json.loads(raw)
+                            if rec.get("role") == "blue":
+                                stats["rounds"] += 1
+                                if rec.get("verdict") == "BREACH_PATCHED":
+                                    stats["breaches"] += 1
+                                    if rec.get("loc"):
+                                        stats["locations"].add(rec["loc"])
+                                else:
+                                    stats["holds"] += 1
+                        except json.JSONDecodeError:
+                            pass
 
-    t_red = threading.Thread(target=reader, args=("RED", red_port), daemon=True)
-    t_blue = threading.Thread(target=reader, args=("BLUE", blue_port), daemon=True)
+    t_red = threading.Thread(target=reader, args=("RED", red_ser, blue_ser), daemon=True)
+    t_blue = threading.Thread(target=reader, args=("BLUE", blue_ser, red_ser), daemon=True)
     t_red.start()
     t_blue.start()
-    print(f"Monitoring RED={red_port} and BLUE={blue_port} @ {baud} baud. Press Ctrl+C to stop.")
+    mode_lbl = "USB BRIDGE (no jumper wires needed!)" if bridge else "UART MONITOR"
+    print(f"Running {mode_lbl}: RED={red_port} | BLUE={blue_port} @ {baud} baud. Press Ctrl+C to stop.")
     try:
         while True:
             time.sleep(0.5)
     except KeyboardInterrupt:
-        print(f"\nSaved mutual-training dataset -> {out_jsonl}")
+        print("\n=== LIVE DUEL PROGRESS SUMMARY ===")
+        print(f"Rounds completed : {stats['rounds']}")
+        print(f"Bugs found/fixed : {stats['breaches']}")
+        print(f"Clean holds      : {stats['holds']}")
+        if stats["locations"]:
+            print("Bug locations    :")
+            for loc in sorted(stats["locations"]):
+                print(f"  - {loc}")
+        print(f"Saved training   -> {out_jsonl}")
+    finally:
+        red_ser.close()
+        blue_ser.close()
 
 
 def main() -> None:
     p = argparse.ArgumentParser(description="Dual NodeMCU Red vs. Blue live monitor & protocol simulator")
     p.add_argument("--sim", action="store_true", help="Run exact protocol simulator without physical boards")
+    p.add_argument("--bridge", action="store_true", help="Relay RED <-> BLUE packets over USB Serial (zero jumper wires)")
     p.add_argument("--rounds", type=int, default=16, help="Rounds for --sim")
-    p.add_argument("--red-port", default="/dev/ttyUSB0", help="USB serial port of RED NodeMCU")
-    p.add_argument("--blue-port", default="/dev/ttyUSB1", help="USB serial port of BLUE NodeMCU")
+    p.add_argument("--red-port", default="/dev/ttyUSB0", help="USB serial port of RED ESP32")
+    p.add_argument("--blue-port", default="/dev/ttyUSB1", help="USB serial port of BLUE NodeMCU (ESP8266)")
     p.add_argument("--baud", type=int, default=115200)
     p.add_argument("--out", default="reports/nodemcu_duel_dataset.jsonl")
     args = p.parse_args()
@@ -165,7 +205,7 @@ def main() -> None:
     if args.sim:
         run_sim(args.rounds, out_path)
     else:
-        run_serial(args.red_port, args.blue_port, args.baud, out_path)
+        run_serial(args.red_port, args.blue_port, args.baud, out_path, bridge=args.bridge)
 
 
 if __name__ == "__main__":
