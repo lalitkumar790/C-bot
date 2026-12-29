@@ -6,7 +6,7 @@ from pathlib import Path
 from shound.agent import VerificationAgent
 from shound.arena import RedBlueArena
 from shound.brain import HeuristicBrain, RemoteSLMBrain
-from shound.runners import IcarusRunner
+from shound.runners import IcarusRunner, PicoRV32Runner
 
 
 def main() -> None:
@@ -14,6 +14,12 @@ def main() -> None:
         description="silicon-hound: autonomous RV32I microprocessor verification agent"
     )
     parser.add_argument("--steps", type=int, default=10, help="Number of autonomous agent cycles/rounds")
+    parser.add_argument(
+        "--target",
+        choices=["toy", "picorv32"],
+        default="toy",
+        help="Target CPU RTL: 'toy' (rv32i_cpu.v) or 'picorv32' (real YosysHQ/picorv32 core)",
+    )
     parser.add_argument(
         "--duel",
         action="store_true",
@@ -23,7 +29,7 @@ def main() -> None:
         "--bugs",
         nargs="*",
         default=["BUG_SLTU_SIGNED", "BUG_LOAD_USE", "BUG_BRANCH_FLUSH"],
-        help="Intentional RTL bugs to compile into rv32i_cpu.v (pass --bugs with no args for clean RTL)",
+        help="Intentional RTL bugs to compile into rv32i_cpu.v (toy target only)",
     )
     parser.add_argument("--clean", action="store_true", help="Compile clean RTL with no intentional bugs")
     parser.add_argument(
@@ -39,6 +45,20 @@ def main() -> None:
     root = Path(__file__).resolve().parent.parent
     defines = [] if args.clean else list(args.bugs)
     brain = RemoteSLMBrain(args.slm_url, model=args.slm_model) if args.slm_url else HeuristicBrain()
+
+    if args.target == "picorv32":
+        if args.duel:
+            print("Note: --duel auto-patching is currently wired for --target toy. Running Red differential verification against real PicoRV32.\n")
+        print(f"Target RTL : {root / 'third_party' / 'picorv32' / 'picorv32.v'} (YosysHQ/picorv32, RVFI)")
+        print(f"Brain      : {brain.__class__.__name__}")
+        print(f"Steps      : {args.steps}\n")
+        runner = PicoRV32Runner(root_dir=root)
+        try:
+            agent = VerificationAgent(runner=runner, brain=brain, reports_dir=Path(args.reports_dir))
+            agent.run_campaign(steps=args.steps, verbose=True)
+        finally:
+            runner.close()
+        return
 
     print(f"Target RTL : {root / 'rtl' / 'rv32i_cpu.v'}")
     print(f"Mode       : {'RED vs. BLUE DUEL' if args.duel else 'RED-ONLY VERIFICATION'}")

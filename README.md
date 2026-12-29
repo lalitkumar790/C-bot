@@ -33,6 +33,11 @@ python3 -m shound --steps 10
 # 3. Run Red vs. Blue autonomous duel (Red breaks, Blue patches & verifies live!)
 python3 -m shound --duel --steps 12
 
-# 4. Plug in your own local SLM inference engine
+# 4. Run live differential verification against the real YosysHQ/picorv32 core (RVFI)
+python3 -m shound --target picorv32 --steps 15 --reports-dir reports/picorv32
+
+# 5. Plug in your own local SLM inference engine
 python3 -m shound --duel --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
 ```
+
+See [BUG_HUNTING_GUIDE.md](BUG_HUNTING_GUIDE.md) for where to hunt real bugs, how to verify & minimize them, and how to report them responsibly.
