@@ -1,0 +1,32 @@
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "BREACH_PATCHED", "reward": 5.0, "bugs_open": 3}
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "reward": 1.0, "bugs_open": 3}
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "reward": 1.0, "bugs_open": 3}
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "reward": 1.0, "bugs_open": 3}
+{"role": "red", "prompt": "start campaign smoke alu test on rv32i", "action": "STRAT=SMOKE_ALU", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SMOKE_ALU", "verdict": "HELD", "reward": 1.0, "bugs_open": 3}
+{"role": "red", "prompt": "missing load use hazard on rv32i", "action": "STRAT=LOAD_USE", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "BREACH_PATCHED", "reward": 5.0, "bugs_open": 2}
+{"role": "red", "prompt": "missing load use hazard on rv32i", "action": "STRAT=LOAD_USE", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "HELD", "reward": 1.0, "bugs_open": 2}
+{"role": "red", "prompt": "missing load use hazard on rv32i", "action": "STRAT=LOAD_USE", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "HELD", "reward": 1.0, "bugs_open": 2}
+{"role": "red", "prompt": "missing load use hazard on rv32i", "action": "STRAT=LOAD_USE", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "HELD", "reward": 1.0, "bugs_open": 2}
+{"role": "red", "prompt": "missing branch taken flush on rv32i", "action": "STRAT=BRANCH_FLUSH", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "BRANCH_FLUSH", "verdict": "BREACH_PATCHED", "reward": 5.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing branch taken flush on rv32i", "action": "STRAT=BRANCH_FLUSH", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "BRANCH_FLUSH", "verdict": "HELD", "reward": 1.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "reward": 1.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing sltu sign edge case on rv32i", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "reward": 1.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing branch taken flush on rv32i", "action": "STRAT=BRANCH_FLUSH", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "BRANCH_FLUSH", "verdict": "HELD", "reward": 1.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing branch taken flush on rv32i", "action": "STRAT=BRANCH_FLUSH", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "BRANCH_FLUSH", "verdict": "HELD", "reward": 1.0, "bugs_open": 1}
+{"role": "red", "prompt": "missing srai arithmetic shift on rv32i", "action": "STRAT=SHIFTS", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "SHIFTS", "verdict": "BREACH_PATCHED", "reward": 5.0, "bugs_open": 0}

@@ -42,6 +42,11 @@ python3 -m shound --target picorv32 --ternary-slm --steps 15 --reports-dir repor
 
 # 6. Or connect any external OpenAI-compatible local SLM server
 python3 -m shound --duel --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
+
+# 7. Dual NodeMCU Red vs. Blue (test protocol without hardware, or connect two ESP32/ESP8266 boards)
+python3 tools/nodemcu_duel_host.py --sim --rounds 16
+python3 tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1
 ```
 
-See [BUG_HUNTING_GUIDE.md](BUG_HUNTING_GUIDE.md) for where to hunt real bugs, how to verify & minimize them, and how to report them responsibly.
+- See [firmware/nodemcu_duel/WIRING_AND_TEST.md](firmware/nodemcu_duel/WIRING_AND_TEST.md) for 3-wire UART crossover wiring and PlatformIO flashing.
+- See [BUG_HUNTING_GUIDE.md](BUG_HUNTING_GUIDE.md) for where to hunt real bugs, how to verify & minimize them, and how to report them responsibly.
