@@ -93,7 +93,16 @@ class BlueDefender:
                 "Replace signed compare with unsigned `(rs1_val < op_b)` in SLTU/SLTIU.",
             )
 
-        # 3. Load-to-use hazard (stale register read immediately after LW)
+        # 3. SRA / SRAI Verilog ternary unsigned shift coercion
+        if op in (0b0110011, 0b0010011) and f3 == 0b101:
+            return (
+                "Verilog ternary operator coerced `$signed(rs1_val) >>> shamt` to unsigned logical shift.",
+                "assert property (@(posedge clk) (is_sra || is_srai) |-> (ex_rd_val == ($signed(rs1_val) >>> shamt)));",
+                "BUG_SRA_TERNARY",
+                "Replace ternary shift expression with explicit `if/else` to preserve `$signed` arithmetic shift.",
+            )
+
+        # 4. Load-to-use hazard (stale register read immediately after LW)
         strategy = bug_report.get("strategy", "")
         orig_asm = " ".join(bug_report.get("minimized_asm", [])).lower()
         if "lw " in orig_asm or "load_use" in strategy:
@@ -130,6 +139,11 @@ class BlueDefender:
             new_i = "ex_rd_val = (rs1_val < imm_i) ? 32'd1 : 32'd0;\n`else\n                        ex_rd_val = (rs1_val < imm_i) ? 32'd1 : 32'd0;"
             if old_i in code:
                 code = code.replace(old_i, new_i)
+                changed = True
+
+        elif target_bug_define == "BUG_SRA_TERNARY":
+            if "`ifdef BUG_SRA_TERNARY" in code:
+                code = code.replace("`ifdef BUG_SRA_TERNARY", "`ifdef __PATCHED_SRA_TERNARY__")
                 changed = True
 
         elif target_bug_define == "BUG_LOAD_USE":

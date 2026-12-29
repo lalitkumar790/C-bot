@@ -43,6 +43,12 @@ def main() -> None:
         default="",
         help="Optional OpenAI-compatible local SLM endpoint (e.g. http://localhost:8080)",
     )
+    parser.add_argument(
+        "--stall-pct",
+        type=int,
+        default=0,
+        help="Random mem_ready stall percentage (0-90) for --target picorv32 stress testing",
+    )
     parser.add_argument("--slm-model", type=str, default="local-slm", help="Model name for --slm-url")
     parser.add_argument("--reports-dir", type=str, default="reports", help="Output directory for reports & dataset")
     args = parser.parse_args()
@@ -62,10 +68,10 @@ def main() -> None:
     if args.target == "picorv32":
         if args.duel:
             print("Note: --duel auto-patching is currently wired for --target toy. Running Red differential verification against real PicoRV32.\n")
-        print(f"Target RTL : {root / 'third_party' / 'picorv32' / 'picorv32.v'} (YosysHQ/picorv32, RVFI)")
+        print(f"Target RTL : {root / 'third_party' / 'picorv32' / 'picorv32.v'} (YosysHQ/picorv32, RV32IM + RVFI, stall={args.stall_pct}%)")
         print(f"Brain      : {brain.__class__.__name__}")
         print(f"Steps      : {args.steps}\n")
-        runner = PicoRV32Runner(root_dir=root)
+        runner = PicoRV32Runner(root_dir=root, stall_pct=args.stall_pct)
         try:
             agent = VerificationAgent(runner=runner, brain=brain, reports_dir=Path(args.reports_dir))
             agent.run_campaign(steps=args.steps, verbose=True)

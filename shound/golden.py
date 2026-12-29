@@ -171,9 +171,60 @@ def run_golden(words: List[int], max_steps: int = 200) -> RunResult:
                 else:
                     rd_val = (rs1_val >> sh) & MASK32
                     res.coverage.add("op:srli")
-        elif opcode == 0b0110011:  # OP
+        elif opcode == 0b0110011:  # OP / RV32M
             rd_we = True
-            if funct3 == 0:
+            if funct7 == 0b0000001:  # RV32M extension
+                s1, s2 = _s32(rs1_val), _s32(rs2_val)
+                u1, u2 = rs1_val & MASK32, rs2_val & MASK32
+                if funct3 == 0:  # MUL
+                    rd_val = (u1 * u2) & MASK32
+                    res.coverage.add("op:mul")
+                elif funct3 == 1:  # MULH (signed x signed, high 32)
+                    rd_val = ((s1 * s2) >> 32) & MASK32
+                    res.coverage.add("op:mulh")
+                elif funct3 == 2:  # MULHSU (signed x unsigned, high 32)
+                    rd_val = ((s1 * u2) >> 32) & MASK32
+                    res.coverage.add("op:mulhsu")
+                elif funct3 == 3:  # MULHU (unsigned x unsigned, high 32)
+                    rd_val = ((u1 * u2) >> 32) & MASK32
+                    res.coverage.add("op:mulhu")
+                elif funct3 == 4:  # DIV (RISC-V truncates toward zero)
+                    if u2 == 0:
+                        rd_val = MASK32
+                        res.coverage.add("edge:div_by_zero")
+                    elif u1 == 0x80000000 and u2 == MASK32:
+                        rd_val = 0x80000000
+                        res.coverage.add("edge:div_overflow")
+                    else:
+                        q = abs(s1) // abs(s2)
+                        rd_val = (-q if (s1 < 0) ^ (s2 < 0) else q) & MASK32
+                    res.coverage.add("op:div")
+                elif funct3 == 5:  # DIVU
+                    if u2 == 0:
+                        rd_val = MASK32
+                        res.coverage.add("edge:divu_by_zero")
+                    else:
+                        rd_val = (u1 // u2) & MASK32
+                    res.coverage.add("op:divu")
+                elif funct3 == 6:  # REM
+                    if u2 == 0:
+                        rd_val = u1
+                        res.coverage.add("edge:rem_by_zero")
+                    elif u1 == 0x80000000 and u2 == MASK32:
+                        rd_val = 0
+                        res.coverage.add("edge:rem_overflow")
+                    else:
+                        r = abs(s1) % abs(s2)
+                        rd_val = (-r if s1 < 0 else r) & MASK32
+                    res.coverage.add("op:rem")
+                elif funct3 == 7:  # REMU
+                    if u2 == 0:
+                        rd_val = u1
+                        res.coverage.add("edge:remu_by_zero")
+                    else:
+                        rd_val = (u1 % u2) & MASK32
+                    res.coverage.add("op:remu")
+            elif funct3 == 0:
                 if funct7 & 0x20:
                     rd_val = (rs1_val - rs2_val) & MASK32
                     res.coverage.add("op:sub")

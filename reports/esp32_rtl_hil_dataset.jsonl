@@ -1,0 +1,20 @@
+{"role": "red", "action": "STRAT=SMOKE_ALU", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SMOKE_ALU", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}
+{"role": "red", "action": "STRAT=SLTU_CMP", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "BREACH_PATCHED", "loc": "Replace signed compare with unsigned `(rs1_val < op_b)` in SLTU/SLTIU.", "reward": 5.0}
+{"role": "red", "action": "STRAT=LOAD_USE", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "BREACH_PATCHED", "loc": "Enable forwarding bypass mux from `prev_load_val` and commit LW writeback immediately.", "reward": 5.0}
+{"role": "red", "action": "STRAT=BRANCH_FLUSH", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "BRANCH_FLUSH", "verdict": "BREACH_PATCHED", "loc": "Restore pipeline flush (`ifex_valid <= 1'b0`) when `ex_branch_taken` is asserted.", "reward": 5.0}
+{"role": "red", "action": "STRAT=SHIFTS", "reward": 5.5, "verdict": "BREACH_PATCHED"}
+{"role": "blue", "strat": "SHIFTS", "verdict": "BREACH_PATCHED", "loc": "Replace ternary shift expression with explicit `if/else` to preserve `$signed` arithmetic shift.", "reward": 5.0}
+{"role": "red", "action": "STRAT=STORE_LOAD", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "STORE_LOAD", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}
+{"role": "red", "action": "STRAT=X0_CHECK", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "X0_CHECK", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}
+{"role": "red", "action": "STRAT=JAL_CTRL", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "JAL_CTRL", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}
+{"role": "red", "action": "STRAT=SLTU_CMP", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "SLTU_CMP", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}
+{"role": "red", "action": "STRAT=LOAD_USE", "reward": 0.2, "verdict": "HELD"}
+{"role": "blue", "strat": "LOAD_USE", "verdict": "HELD", "loc": "toy clean pass", "reward": 1.0}

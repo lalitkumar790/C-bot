@@ -14,8 +14,10 @@ from shound.runners.base import TargetRunner
 class PicoRV32Runner(TargetRunner):
     name = "picorv32-iverilog"
 
-    def __init__(self, root_dir: Path) -> None:
+    def __init__(self, root_dir: Path, stall_pct: int = 0, seed: int = 42) -> None:
         self.root_dir = Path(root_dir)
+        self.stall_pct = stall_pct
+        self.seed = seed
         self.picorv32_v = self.root_dir / "third_party" / "picorv32" / "picorv32.v"
         self.tb_v = self.root_dir / "rtl" / "tb_picorv32.v"
         self._tmpdir = tempfile.TemporaryDirectory(prefix="shound_pico_")
@@ -39,17 +41,19 @@ class PicoRV32Runner(TargetRunner):
             raise RuntimeError(f"picorv32 compile failed:\n{proc.stderr}\n{proc.stdout}")
         self._prepared = True
 
-    def run(self, words: List[int], max_cycles: int = 2000) -> RunResult:
+    def run(self, words: List[int], max_cycles: int = 4000) -> RunResult:
         if not self._prepared:
             self.prepare()
         write_hex(words, str(self._hex_file))
-        # PicoRV32 is multi-cycle (~4-8 cycles per insn); ensure generous cycle budget
-        budget = max(max_cycles * 12, 1000)
+        # MUL/DIV take up to ~40 cycles each; random mem_ready stalls amplify cycle count.
+        budget = max(max_cycles * 25, 3000)
         cmd = [
             "vvp",
             str(self._sim_bin),
             f"+HEX={self._hex_file}",
             f"+MAX_CYCLES={budget}",
+            f"+STALL_PCT={self.stall_pct}",
+            f"+SEED={self.seed}",
         ]
         proc = subprocess.run(cmd, capture_output=True, text=True, timeout=15, check=False)
         res = RunResult()

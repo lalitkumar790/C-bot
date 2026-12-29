@@ -45,7 +45,18 @@ python3 -m shound --duel --steps 20 --slm-url http://localhost:8080 --slm-model 
 
 # 7. Dual NodeMCU Red vs. Blue (test protocol without hardware, or connect two ESP32/ESP8266 boards)
 python3 tools/nodemcu_duel_host.py --sim --rounds 16
-python3 tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1
+python3 tools/nodemcu_duel_host.py --red-port /dev/ttyUSB0 --blue-port /dev/ttyUSB1 --bridge
+
+# 8. Stress-test real YosysHQ/picorv32 RV32IM (MUL/DIV/REM) + 40% random mem_ready stalls
+python3 tools/stress_picorv32_m.py
+python3 -m shound --target picorv32 --ternary-slm --stall-pct 40 --steps 15
+
+# 9. True HIL bridge: physical ESP32 (RED) -> live Icarus Verilog RTL
+python3 tools/esp32_rtl_hil.py --sim --target toy --rounds 10
+python3 tools/esp32_rtl_hil.py --red-port COM6 --target picorv32 --stall-pct 40
+
+# 10. Retrain BitNet b1.58 from your real 3-hour hardware duel log & export model_data.h
+python3 tools/retrain_from_duel.py --duel-log reports/nodemcu_duel_dataset.jsonl
 ```
 
 - See [firmware/nodemcu_duel/WIRING_AND_TEST.md](firmware/nodemcu_duel/WIRING_AND_TEST.md) for 3-wire UART crossover wiring and PlatformIO flashing.
