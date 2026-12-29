@@ -175,10 +175,14 @@ module rv32i_cpu #(
                     3'b111: ex_rd_val = rs1_val & imm_i;                                     // ANDI
                     3'b001: ex_rd_val = rs1_val << imm_i[4:0];                               // SLLI
                     3'b101: begin
+`ifdef BUG_SRA_TERNARY
+                        ex_rd_val = funct7[5] ? ($signed(rs1_val) >>> imm_i[4:0]) : (rs1_val >> imm_i[4:0]);
+`else
                         if (funct7[5])
                             ex_rd_val = $signed(rs1_val) >>> imm_i[4:0];                     // SRAI
                         else
                             ex_rd_val = rs1_val >> imm_i[4:0];                               // SRLI
+`endif
                     end
                 endcase
             end
@@ -197,10 +201,14 @@ module rv32i_cpu #(
                     end
                     3'b100: ex_rd_val = rs1_val ^ rs2_val;                                     // XOR
                     3'b101: begin
+`ifdef BUG_SRA_TERNARY
+                        ex_rd_val = funct7[5] ? ($signed(rs1_val) >>> rs2_val[4:0]) : (rs1_val >> rs2_val[4:0]);
+`else
                         if (funct7[5])
                             ex_rd_val = $signed(rs1_val) >>> rs2_val[4:0];                     // SRA
                         else
                             ex_rd_val = rs1_val >> rs2_val[4:0];                               // SRL
+`endif
                     end
                     3'b110: ex_rd_val = rs1_val | rs2_val;                                     // OR
                     3'b111: ex_rd_val = rs1_val & rs2_val;                                     // AND
