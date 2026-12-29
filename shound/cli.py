@@ -6,14 +6,20 @@ from pathlib import Path
 from shound.agent import VerificationAgent
 from shound.arena import RedBlueArena
 from shound.brain import HeuristicBrain, RemoteSLMBrain, TernarySLMBrain
+from shound.fuzzer import CoverageFuzzer
 from shound.runners import IcarusRunner, PicoRV32Runner
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="silicon-hound: autonomous RV32I microprocessor verification agent"
+        description="silicon-hound: autonomous RV32I/IMC microprocessor verification agent"
     )
     parser.add_argument("--steps", type=int, default=10, help="Number of autonomous agent cycles/rounds")
+    parser.add_argument(
+        "--fuzz",
+        action="store_true",
+        help="Run coverage-guided RV32IMC fuzzing (GNU as + QEMU oracle vs PicoRV32 IMC+stalls)",
+    )
     parser.add_argument(
         "--target",
         choices=["toy", "picorv32"],
@@ -47,7 +53,7 @@ def main() -> None:
         "--stall-pct",
         type=int,
         default=0,
-        help="Random mem_ready stall percentage (0-90) for --target picorv32 stress testing",
+        help="Random mem_ready stall percentage (0-90) for picorv32 stress testing",
     )
     parser.add_argument("--slm-model", type=str, default="local-slm", help="Model name for --slm-url")
     parser.add_argument("--reports-dir", type=str, default="reports", help="Output directory for reports & dataset")
@@ -64,6 +70,20 @@ def main() -> None:
         brain = RemoteSLMBrain(args.slm_url, model=args.slm_model)
     else:
         brain = HeuristicBrain()
+
+    if args.fuzz:
+        stall = args.stall_pct if args.stall_pct > 0 else 25
+        print(f"Mode       : COVERAGE-GUIDED FUZZING (GNU as + QEMU oracle vs PicoRV32 RV32IMC, stall={stall}%)")
+        print(f"Brain      : {brain.__class__.__name__}")
+        print(f"Iterations : {args.steps}\n")
+        fuzzer = CoverageFuzzer(
+            root_dir=root,
+            reports_dir=Path(args.reports_dir),
+            brain=brain,
+            stall_pct=stall,
+        )
+        fuzzer.run(iterations=args.steps, verbose=True)
+        return
 
     if args.target == "picorv32":
         if args.duel:

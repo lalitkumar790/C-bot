@@ -37,6 +37,7 @@ def compare_traces(golden: RunResult, dut: RunResult) -> Optional[Mismatch]:
     if dut.error:
         return Mismatch(step=0, kind="error", golden=None, dut=None, detail=dut.error)
 
+    shadow_regs = [0] * 32
     n = min(len(golden.commits), len(dut.commits))
     for i in range(n):
         g = golden.commits[i]
@@ -44,7 +45,7 @@ def compare_traces(golden: RunResult, dut: RunResult) -> Optional[Mismatch]:
         if g.pc != d.pc:
             return Mismatch(
                 step=i, kind="pc", golden=g, dut=d,
-                detail=f"PC mismatch at step {i}: golden={g.pc} dut={d.pc} (wrong-path / branch bug?)",
+                detail=f"PC mismatch at step {i}: golden={g.pc:#x} dut={d.pc:#x} (wrong-path / branch bug?)",
             )
         if g.insn != d.insn:
             return Mismatch(
@@ -52,10 +53,14 @@ def compare_traces(golden: RunResult, dut: RunResult) -> Optional[Mismatch]:
                 detail=f"INSN mismatch at step {i}: golden=0x{g.insn:08x} dut=0x{d.insn:08x}",
             )
         if g.rd_we != d.rd_we:
-            return Mismatch(
-                step=i, kind="rd_we", golden=g, dut=d,
-                detail=f"rd_we mismatch at step {i}: golden={int(g.rd_we)} dut={int(d.rd_we)}",
-            )
+            # QEMU detects register writes via architectural state delta; overwriting a register
+            # with the exact value it already holds (or writing x0) produces no delta in QEMU.
+            noop_write = (not g.rd_we) and d.rd_we and (d.rd == 0 or shadow_regs[d.rd] == d.val)
+            if not noop_write:
+                return Mismatch(
+                    step=i, kind="rd_we", golden=g, dut=d,
+                    detail=f"rd_we mismatch at step {i}: golden={int(g.rd_we)} dut={int(d.rd_we)}",
+                )
         if g.rd_we and (g.rd != d.rd):
             return Mismatch(
                 step=i, kind="rd", golden=g, dut=d,
@@ -66,6 +71,8 @@ def compare_traces(golden: RunResult, dut: RunResult) -> Optional[Mismatch]:
                 step=i, kind="val", golden=g, dut=d,
                 detail=f"Value mismatch at step {i} (x{g.rd}): golden=0x{g.val:08x} dut=0x{d.val:08x}",
             )
+        if d.rd_we and d.rd != 0:
+            shadow_regs[d.rd] = d.val
 
     if len(golden.commits) != len(dut.commits):
         return Mismatch(

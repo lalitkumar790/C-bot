@@ -57,6 +57,9 @@ python3 tools/esp32_rtl_hil.py --red-port COM6 --target picorv32 --stall-pct 40
 
 # 10. Retrain BitNet b1.58 from your real 3-hour hardware duel log & export model_data.h
 python3 tools/retrain_from_duel.py --duel-log reports/nodemcu_duel_dataset.jsonl
+
+# 11. Coverage-guided RV32IMC fuzzing (GNU as + QEMU golden oracle vs PicoRV32 IMC + 2-cycle ALU + stalls)
+python3 -m shound --fuzz --ternary-slm --stall-pct 30 --steps 100 --reports-dir reports/fuzz
 ```
 
 - See [firmware/nodemcu_duel/WIRING_AND_TEST.md](firmware/nodemcu_duel/WIRING_AND_TEST.md) for 3-wire UART crossover wiring and PlatformIO flashing.
