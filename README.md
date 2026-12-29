@@ -1,0 +1,34 @@
+# silicon-hound
+
+Minimal, live autonomous microprocessor verification agent (Decepticon-style loop for CPU RTL & hardware-in-the-loop) designed to plug straight into a **small, local SLM inference engine**.
+
+## Architecture
+
+- **`rtl/rv32i_cpu.v`** — Real 2-stage pipelined RV32I Verilog core with toggleable bugs:
+  - `BUG_SLTU_SIGNED`: `SLTU`/`SLTIU` mistakenly use signed comparison
+  - `BUG_LOAD_USE`: `LW` result is not bypassed to the immediately following consumer instruction
+  - `BUG_BRANCH_FLUSH`: Taken branch fails to flush the wrong-path sequential instruction
+- **`shound/asm.py`** — Zero-dependency RV32I mini-assembler
+- **`shound/golden.py`** — Golden RV32I ISA simulator with step-by-step commit trace & functional coverage tracking
+- **`shound/runners/`** — Pluggable target runner interface:
+  - `IcarusRunner`: live RTL simulation via `iverilog` + `vvp`
+  - `OpenOCDHILRunner`: template for Stage 2/3 FPGA or physical RISC-V board over JTAG/UART (load to RAM + hardware reset)
+- **`shound/diff.py`** — Differential commit-trace comparator with bug fingerprinting
+- **`shound/minimizer.py`** — Delta-debugging shrinker (reduces failing assembly to a minimal reproducer)
+- **`shound/brain.py`** — Structured JSON tool-calling brain:
+  - `HeuristicBrain`: built-in coverage-guided planner (zero external deps)
+  - `RemoteSLMBrain`: connects to any OpenAI-compatible local SLM server (`/v1/chat/completions`)
+- **`shound/agent.py`** — Autonomous loop that generates tests, executes DUT vs Golden, minimizes bugs, emits SystemVerilog Assertion (SVA) hints, and saves verifiable-reward training records to `reports/slm_dataset.jsonl`
+
+## Run Live
+
+```bash
+# 1. Verify clean RTL (expect 0 bugs)
+python3 -m shound --clean --steps 10
+
+# 2. Run against RTL with all 3 intentional microarchitectural bugs
+python3 -m shound --steps 10
+
+# 3. Plug in your own local SLM inference engine
+python3 -m shound --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
+```

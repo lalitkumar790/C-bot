@@ -1,0 +1,52 @@
+"""CLI entrypoint for silicon-hound."""
+from __future__ import annotations
+import argparse
+from pathlib import Path
+
+from shound.agent import VerificationAgent
+from shound.brain import HeuristicBrain, RemoteSLMBrain
+from shound.runners import IcarusRunner
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="silicon-hound: autonomous RV32I microprocessor verification agent"
+    )
+    parser.add_argument("--steps", type=int, default=10, help="Number of autonomous agent cycles")
+    parser.add_argument(
+        "--bugs",
+        nargs="*",
+        default=["BUG_SLTU_SIGNED", "BUG_LOAD_USE", "BUG_BRANCH_FLUSH"],
+        help="Intentional RTL bugs to compile into rv32i_cpu.v (pass --bugs with no args for clean RTL)",
+    )
+    parser.add_argument("--clean", action="store_true", help="Compile clean RTL with no intentional bugs")
+    parser.add_argument(
+        "--slm-url",
+        type=str,
+        default="",
+        help="Optional OpenAI-compatible local SLM endpoint (e.g. http://localhost:8080)",
+    )
+    parser.add_argument("--slm-model", type=str, default="local-slm", help="Model name for --slm-url")
+    parser.add_argument("--reports-dir", type=str, default="reports", help="Output directory for reports & dataset")
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parent.parent
+    defines = [] if args.clean else list(args.bugs)
+
+    runner = IcarusRunner(rtl_dir=root / "rtl", defines=defines)
+    brain = RemoteSLMBrain(args.slm_url, model=args.slm_model) if args.slm_url else HeuristicBrain()
+
+    print(f"Target RTL : {root / 'rtl' / 'rv32i_cpu.v'}")
+    print(f"Defines    : {defines or ['CLEAN (no bugs)']}")
+    print(f"Brain      : {brain.__class__.__name__}")
+    print(f"Steps      : {args.steps}\n")
+
+    try:
+        agent = VerificationAgent(runner=runner, brain=brain, reports_dir=Path(args.reports_dir))
+        agent.run_campaign(steps=args.steps, verbose=True)
+    finally:
+        runner.close()
+
+
+if __name__ == "__main__":
+    main()
