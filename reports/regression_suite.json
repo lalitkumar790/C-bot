@@ -1,0 +1,31 @@
+[
+  {
+    "signature": "val:op=0x33:f3=3",
+    "asm": [
+      "addi x1, x0, -1",
+      "sltu x4, x1, x2"
+    ],
+    "strategy": "signed_vs_unsigned_cmp"
+  },
+  {
+    "signature": "val:op=0x13:f3=0",
+    "asm": [
+      "addi x2, x0, 0x55",
+      "sw   x2, 4(x1)",
+      "lw   x3, 4(x1)",
+      "addi x4, x3, 1"
+    ],
+    "strategy": "load_use_hazard"
+  },
+  {
+    "signature": "pc:op=0x13:f3=0",
+    "asm": [
+      "addi x1, x0, 1",
+      "addi x2, x0, 1",
+      "beq  x1, x2, target",
+      "addi x7, x0, 0x77",
+      "target: addi x8, x0, 9"
+    ],
+    "strategy": "branch_flush_shadow"
+  }
+]

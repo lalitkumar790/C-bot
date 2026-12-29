@@ -19,6 +19,7 @@ Minimal, live autonomous microprocessor verification agent (Decepticon-style loo
   - `HeuristicBrain`: built-in coverage-guided planner (zero external deps)
   - `RemoteSLMBrain`: connects to any OpenAI-compatible local SLM server (`/v1/chat/completions`)
 - **`shound/agent.py`** — Autonomous loop that generates tests, executes DUT vs Golden, minimizes bugs, emits SystemVerilog Assertion (SVA) hints, and saves verifiable-reward training records to `reports/slm_dataset.jsonl`
+- **`shound/blue.py` & `shound/arena.py`** — **Red vs. Blue Duel Arena**: Red tries to break the chip and minimizes exploits; Blue diagnoses each breach, patches a working copy of `rv32i_cpu.v`, writes SVA + regression guards, hot-swaps the patched RTL into the live simulator, and verifies fixes against all previous regressions
 
 ## Run Live
 
@@ -26,9 +27,12 @@ Minimal, live autonomous microprocessor verification agent (Decepticon-style loo
 # 1. Verify clean RTL (expect 0 bugs)
 python3 -m shound --clean --steps 10
 
-# 2. Run against RTL with all 3 intentional microarchitectural bugs
+# 2. Run Red-only against RTL with all 3 intentional microarchitectural bugs
 python3 -m shound --steps 10
 
-# 3. Plug in your own local SLM inference engine
-python3 -m shound --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
+# 3. Run Red vs. Blue autonomous duel (Red breaks, Blue patches & verifies live!)
+python3 -m shound --duel --steps 12
+
+# 4. Plug in your own local SLM inference engine
+python3 -m shound --duel --steps 20 --slm-url http://localhost:8080 --slm-model my-slm
 ```

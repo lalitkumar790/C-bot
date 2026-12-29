@@ -1,0 +1,53 @@
+{
+  "mode": "red-vs-blue",
+  "rounds": 12,
+  "initial_defines": [
+    "BUG_SLTU_SIGNED",
+    "BUG_LOAD_USE",
+    "BUG_BRANCH_FLUSH"
+  ],
+  "total_coverage_points": 24,
+  "red_breaches": 3,
+  "blue_patches_verified": 3,
+  "blue_holds": 9,
+  "open_bugs": 0,
+  "patched_rtl_path": "reports/patched_rtl/rv32i_cpu.v",
+  "sva_guards_path": "reports/blue_assertions.sv",
+  "regression_suite_path": "reports/regression_suite.json",
+  "duel_dataset_path": "reports/duel_dataset.jsonl",
+  "patches": [
+    {
+      "signature": "val:op=0x33:f3=3",
+      "diagnosis": "Unsigned comparison (SLTU/SLTIU) used signed `$signed(...)` operands.",
+      "sva_assertion": "assert property (@(posedge clk) (is_sltu || is_sltiu) |-> (ex_rd_val == (rs1_val < op_b_unsigned)));",
+      "patch_applied": true,
+      "patch_description": "Replace signed compare with unsigned `(rs1_val < op_b)` in SLTU/SLTIU.",
+      "verified_fixed": true,
+      "regression_passed": true,
+      "regression_count": 1,
+      "detail": "Fix verified: reproducer PASS + 1/1 regression tests PASS."
+    },
+    {
+      "signature": "val:op=0x13:f3=0",
+      "diagnosis": "Distance-1 load-to-use hazard: consumer instruction read stale regs[] before LW writeback.",
+      "sva_assertion": "assert property (@(posedge clk) (prev_load_valid && (rs1 == prev_load_rd)) |-> (rs1_val == prev_load_val));",
+      "patch_applied": true,
+      "patch_description": "Enable forwarding bypass mux from `prev_load_val` and commit LW writeback immediately.",
+      "verified_fixed": true,
+      "regression_passed": true,
+      "regression_count": 2,
+      "detail": "Fix verified: reproducer PASS + 2/2 regression tests PASS."
+    },
+    {
+      "signature": "pc:op=0x13:f3=0",
+      "diagnosis": "Taken branch/jump failed to flush the in-flight wrong-path instruction.",
+      "sva_assertion": "assert property (@(posedge clk) (ifex_valid && ex_branch_taken) |=> !ifex_valid);",
+      "patch_applied": true,
+      "patch_description": "Restore pipeline flush (`ifex_valid <= 1'b0`) when `ex_branch_taken` is asserted.",
+      "verified_fixed": true,
+      "regression_passed": true,
+      "regression_count": 3,
+      "detail": "Fix verified: reproducer PASS + 3/3 regression tests PASS."
+    }
+  ]
+}
